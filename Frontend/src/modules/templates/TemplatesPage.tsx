@@ -90,7 +90,7 @@ export function TemplatesPage() {
       music: { enabled: true, trackId: 'track-birthday-joy', volume: 0.4, loop: true, fadeIn: true },
       layout: {
         ...selectedTpl.defaultLayout,
-        experienceMode,
+        experienceMode: selectedTpl.id === 'midnight-garden' ? 'scroll' : experienceMode,
       },
       effects: selectedTpl.defaultEffects,
       media: [

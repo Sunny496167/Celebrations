@@ -13,6 +13,7 @@ import { CursorEffects } from '../effects/CursorEffects';
 import { ScreenExperienceEngine } from '../experiences/ScreenExperienceEngine';
 import { ImageSectionRenderer } from '../sections/ImageSectionRenderer';
 import { InteractiveSurprise } from '../sections/InteractiveSurprise';
+import { MidnightGardenExperience } from '../templates/MidnightGardenExperience';
 
 interface CelebrationRendererProps {
   config: CelebrationConfig;
@@ -148,6 +149,10 @@ export function CelebrationRenderer({
         </SpotlightCard>
       </div>
     );
+  }
+
+  if (config.templateId === 'midnight-garden') {
+    return <MidnightGardenExperience config={config} tracks={tracks} isPreview={isPreview} />;
   }
 
   if (config.layout?.experienceMode === 'screens') {

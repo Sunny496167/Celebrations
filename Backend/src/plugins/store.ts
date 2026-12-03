@@ -328,6 +328,41 @@ function createSeedData(): DatabaseSchema {
       createdAt: now,
       updatedAt: now,
     },
+    {
+      id: 'midnight-garden',
+      name: 'Midnight Garden',
+      category: 'birthday',
+      description: 'A dreamy, romantic birthday experience under a magical moonlit sky.',
+      version: 1,
+      isPremium: false,
+      status: 'published',
+      themeId: 'dreamy-pink',
+      defaultTokens: {
+        primary: '#F472B6',
+        secondary: '#818CF8',
+        background: '#0B1026',
+        text: '#FFFFFF',
+        mutedText: '#E2D4F0',
+      },
+      defaultEffects: {
+        textAnimation: 'glow',
+        backgroundEffect: 'stars',
+        backgroundIntensity: 'medium',
+        cursorEffect: 'sparkle-trail',
+        celebrationBurst: 'confetti',
+        burstTrigger: 'start',
+        interactiveSurprise: 'gift-box',
+      },
+      defaultLayout: {
+        experienceMode: 'scroll',
+        imageLayoutStyle: 'polaroid-stack',
+        carouselMode: 'coverflow',
+        autoplay: false,
+        sections: defaultSections,
+      },
+      createdAt: now,
+      updatedAt: now,
+    },
   ];
 
   const music: MusicTrackRecord[] = [
