@@ -38,7 +38,10 @@ export type TextAnimationPreset =
   | 'bounce'
   | 'fade-slide'
   | 'blur-reveal'
-  | 'wave';
+  | 'wave'
+  | 'floating'
+  | 'scale-pop'
+  | 'shimmer';
 
 export type CarouselMode =
   | 'horizontal'
@@ -48,6 +51,17 @@ export type CarouselMode =
   | 'slideshow'
   | 'vertical'
   | 'parallax';
+
+export type ExperienceMode = 'screens' | 'landing' | 'scroll';
+
+export type ImageLayoutStyle =
+  | 'carousel'
+  | 'stamp-floral'
+  | 'poster-bold'
+  | 'editorial-floral'
+  | 'cinematic-strips'
+  | 'polaroid-stack'
+  | 'split-editorial';
 
 export type ThemeId =
   | 'dreamy-pink'
@@ -170,6 +184,8 @@ export interface CelebrationConfig {
     fadeIn: boolean;
   };
   layout: {
+    experienceMode?: ExperienceMode;
+    imageLayoutStyle?: ImageLayoutStyle;
     carouselMode: CarouselMode;
     autoplay: boolean;
     sections: CelebrationSectionConfig[];

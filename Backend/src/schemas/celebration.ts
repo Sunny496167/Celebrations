@@ -43,6 +43,9 @@ export const TEXT_ANIMATION_PRESETS = [
   'fade-slide',
   'blur-reveal',
   'wave',
+  'floating',
+  'scale-pop',
+  'shimmer',
 ] as const;
 
 export const CAROUSEL_MODES = [
@@ -53,6 +56,18 @@ export const CAROUSEL_MODES = [
   'slideshow',
   'vertical',
   'parallax',
+] as const;
+
+export const EXPERIENCE_MODES = ['screens', 'landing', 'scroll'] as const;
+
+export const IMAGE_LAYOUT_STYLES = [
+  'carousel',
+  'stamp-floral',
+  'poster-bold',
+  'editorial-floral',
+  'cinematic-strips',
+  'polaroid-stack',
+  'split-editorial',
 ] as const;
 
 export const THEME_IDS = [
@@ -225,6 +240,8 @@ export const celebrationUpdateSchema = z.object({
     .optional(),
   layout: z
     .object({
+      experienceMode: z.enum(EXPERIENCE_MODES).default('screens'),
+      imageLayoutStyle: z.enum(IMAGE_LAYOUT_STYLES).default('carousel'),
       carouselMode: z.enum(CAROUSEL_MODES).default('coverflow'),
       autoplay: z.boolean().default(false),
       sections: z

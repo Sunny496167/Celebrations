@@ -15,8 +15,18 @@ import type { CelebrationRecord } from '../../types/models.js';
 const createCelebrationSchema = z.object({
   category: z.string().default('birthday'),
   templateId: z.string().default('birthday-dreamy'),
+  experienceMode: z.enum(['screens', 'landing', 'scroll']).optional(),
   title: z.string().trim().min(1).max(140).optional(),
   recipientName: z.string().trim().min(1).max(100).optional(),
+  themeTokens: z
+    .object({
+      primary: z.string().optional(),
+      secondary: z.string().optional(),
+      background: z.string().optional(),
+      text: z.string().optional(),
+      mutedText: z.string().optional(),
+    })
+    .optional(),
 });
 
 function toPublicCelebration(c: CelebrationRecord) {
@@ -145,7 +155,7 @@ export async function celebrationRoutes(app: FastifyInstance): Promise<void> {
       },
       theme: {
         id: template.themeId,
-        tokens: { ...template.defaultTokens },
+        tokens: { ...template.defaultTokens, ...(parsed.data.themeTokens ?? {}) },
         typography: { heading: 'display', body: 'sans' },
         borderRadius: 'rounded',
         cardStyle: 'glass',
@@ -157,7 +167,10 @@ export async function celebrationRoutes(app: FastifyInstance): Promise<void> {
         loop: true,
         fadeIn: true,
       },
-      layout: JSON.parse(JSON.stringify(template.defaultLayout)),
+      layout: {
+        ...JSON.parse(JSON.stringify(template.defaultLayout)),
+        ...(parsed.data.experienceMode ? { experienceMode: parsed.data.experienceMode } : {}),
+      },
       effects: JSON.parse(JSON.stringify(template.defaultEffects)),
       media: [],
       settings: {

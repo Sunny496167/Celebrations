@@ -28,15 +28,25 @@ export function Navbar() {
         </Link>
 
         <nav className="hidden items-center gap-7 md:flex" aria-label="Main navigation">
-          {NAV_LINKS.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              className="text-sm font-medium text-[#C4B8D9] transition-colors hover:text-white"
-            >
-              {item.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((item) =>
+            item.label === 'Templates' ? (
+              <Link
+                key={item.label}
+                to="/templates"
+                className="text-sm font-medium text-[#C4B8D9] transition-colors hover:text-white"
+              >
+                {item.label}
+              </Link>
+            ) : (
+              <a
+                key={item.label}
+                href={item.href}
+                className="text-sm font-medium text-[#C4B8D9] transition-colors hover:text-white"
+              >
+                {item.label}
+              </a>
+            )
+          )}
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">

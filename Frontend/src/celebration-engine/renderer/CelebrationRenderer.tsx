@@ -7,10 +7,11 @@ import { SpotlightCard } from '../../components/reactbits/SpotlightCard';
 import { apiFetch } from '../../services/api';
 import type { CelebrationConfig, MusicTrack } from '../../types/celebration';
 import { audioEngine } from '../audio/AudioEngine';
-import { MemoryCarousel } from '../carousel/MemoryCarousel';
 import { BackgroundEffects } from '../effects/BackgroundEffects';
 import { triggerCelebrationBurst } from '../effects/burstEffect';
 import { CursorEffects } from '../effects/CursorEffects';
+import { ScreenExperienceEngine } from '../experiences/ScreenExperienceEngine';
+import { ImageSectionRenderer } from '../sections/ImageSectionRenderer';
 import { InteractiveSurprise } from '../sections/InteractiveSurprise';
 
 interface CelebrationRendererProps {
@@ -149,6 +150,10 @@ export function CelebrationRenderer({
     );
   }
 
+  if (config.layout?.experienceMode === 'screens') {
+    return <ScreenExperienceEngine config={config} tracks={tracks} contained={isPreview} />;
+  }
+
   const sectionEnabled = (id: CelebrationConfig['layout']['sections'][number]['id']) =>
     config.layout?.sections?.find((s) => s.id === id)?.enabled ?? true;
 
@@ -194,7 +199,7 @@ export function CelebrationRenderer({
       ? 'font-display'
       : '';
 
-  if (!started && sectionEnabled('welcome')) {
+  if (!started && config.layout?.experienceMode !== 'landing' && sectionEnabled('welcome')) {
     return (
       <div className="relative flex min-h-screen flex-col items-center justify-center p-6 text-center" style={{ color: textColor }}>
         <BackgroundEffects
@@ -319,18 +324,24 @@ export function CelebrationRenderer({
           </section>
         )}
 
-        {/* Memory Carousel */}
+        {/* Memory / Editorial Image Section */}
         {sectionEnabled('memories') && (
           <section aria-label="Photo Memories">
             <h2 className={`mb-6 text-center text-2xl font-bold sm:text-3xl ${headingFontClass}`}>
               Cherished Memories
             </h2>
-            <MemoryCarousel
+            <ImageSectionRenderer
+              style={config.layout?.imageLayoutStyle ?? 'carousel'}
               media={config.media ?? []}
-              mode={config.layout?.carouselMode ?? 'coverflow'}
+              recipientName={config.recipient?.displayName || config.recipient?.name || 'Friend'}
+              occasionLabel={config.category}
+              dateLabel={config.recipient?.date}
+              wishLine={config.content?.introduction}
+              primaryColor={primary}
+              secondaryColor={secondary}
+              carouselMode={config.layout?.carouselMode ?? 'coverflow'}
               autoplay={config.layout?.autoplay ?? false}
               allowDownload={config.settings?.allowDownload ?? false}
-              primaryColor={primary}
               onInteract={() => trackEvent('carousel_interact')}
             />
           </section>

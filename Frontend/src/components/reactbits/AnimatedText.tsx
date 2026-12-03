@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react';
+import { useEffect, useState } from 'react';
 import type { TextAnimationPreset } from '../../types/celebration';
 
 interface AnimatedTextProps {
@@ -10,12 +11,60 @@ interface AnimatedTextProps {
   as?: 'h1' | 'h2' | 'h3' | 'p' | 'span';
 }
 
+export function TypingText({
+  phrases,
+  className = '',
+  typingSpeed = 65,
+  pauseMs = 1800,
+}: {
+  phrases: string[];
+  className?: string;
+  typingSpeed?: number;
+  pauseMs?: number;
+}) {
+  const prefersReduced = useReducedMotion();
+  const [phraseIdx, setPhraseIdx] = useState(0);
+  const [charIdx, setCharIdx] = useState(0);
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    if (prefersReduced || phrases.length === 0) return;
+    const current = phrases[phraseIdx];
+
+    if (!deleting && charIdx < current.length) {
+      const id = window.setTimeout(() => setCharIdx((c) => c + 1), typingSpeed);
+      return () => clearTimeout(id);
+    }
+    if (!deleting && charIdx === current.length) {
+      const id = window.setTimeout(() => setDeleting(true), pauseMs);
+      return () => clearTimeout(id);
+    }
+    if (deleting && charIdx > 0) {
+      const id = window.setTimeout(() => setCharIdx((c) => c - 1), typingSpeed / 2);
+      return () => clearTimeout(id);
+    }
+    setDeleting(false);
+    setPhraseIdx((i) => (i + 1) % phrases.length);
+  }, [charIdx, deleting, phraseIdx, phrases, typingSpeed, pauseMs, prefersReduced]);
+
+  if (prefersReduced) {
+    return <span className={className}>{phrases[0] ?? ''}</span>;
+  }
+
+  return (
+    <span className={className}>
+      {phrases[phraseIdx]?.slice(0, charIdx)}
+      <span className="ml-0.5 inline-block h-[1em] w-[2px] animate-pulse bg-[#F04CA8] align-middle" />
+    </span>
+  );
+}
+
 export function AnimatedText({
   text,
   preset = 'word-reveal',
   className = '',
-  primaryColor = '#E879B9',
-  secondaryColor = '#8B5CF6',
+  primaryColor = '#F04CA8',
+  secondaryColor = '#A855F7',
   as = 'h1',
 }: AnimatedTextProps) {
   const prefersReduced = useReducedMotion();
@@ -25,12 +74,39 @@ export function AnimatedText({
     return <Tag className={className}>{text}</Tag>;
   }
 
-  if (preset === 'gradient-text') {
+  if (preset === 'floating') {
+    return (
+      <motion.div
+        animate={{ y: [0, -8, 0] }}
+        transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+      >
+        <Tag className={className}>{text}</Tag>
+      </motion.div>
+    );
+  }
+
+  if (preset === 'scale-pop') {
+    return (
+      <motion.div
+        initial={{ opacity: 0, scale: 0.72 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+      >
+        <Tag className={className}>{text}</Tag>
+      </motion.div>
+    );
+  }
+
+  if (preset === 'shimmer' || preset === 'gradient-text') {
     return (
       <Tag
         className={`animate-gradient-text bg-clip-text text-transparent ${className}`}
         style={{
-          backgroundImage: `linear-gradient(90deg, ${primaryColor}, ${secondaryColor}, #ffffff, ${primaryColor})`,
+          backgroundImage:
+            preset === 'shimmer'
+              ? `linear-gradient(110deg, #94a3b8 35%, #ffffff 50%, #94a3b8 65%)`
+              : `linear-gradient(90deg, ${primaryColor}, ${secondaryColor}, #FF9B62, ${primaryColor})`,
         }}
       >
         {text}
@@ -89,6 +165,9 @@ export function AnimatedText({
             {char === ' ' ? '\u00A0' : char}
           </motion.span>
         ))}
+        {preset === 'typewriter' && (
+          <span className="ml-1 inline-block h-[0.9em] w-[3px] animate-pulse bg-[#F04CA8] align-middle" />
+        )}
       </Tag>
     );
   }

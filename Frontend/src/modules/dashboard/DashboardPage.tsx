@@ -108,15 +108,23 @@ export function DashboardPage() {
             <h1 className="font-display text-3xl font-bold">Creator Dashboard</h1>
             <p className="text-sm text-white/60">Create, customize, and share your interactive celebrations.</p>
           </div>
-          <button
-            type="button"
-            onClick={handleCreate}
-            disabled={creating}
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-6 py-3 text-sm font-semibold text-white shadow-xl hover:opacity-90 disabled:opacity-50"
-          >
-            <Plus className="h-4 w-4" />
-            {creating ? 'Creating...' : 'New Celebration'}
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              to="/templates"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10"
+            >
+              <Sparkles className="h-4 w-4 text-pink-400" /> Browse Templates
+            </Link>
+            <button
+              type="button"
+              onClick={handleCreate}
+              disabled={creating}
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-6 py-3 text-sm font-semibold text-white shadow-xl hover:opacity-90 disabled:opacity-50"
+            >
+              <Plus className="h-4 w-4" />
+              {creating ? 'Creating...' : 'New Celebration'}
+            </button>
+          </div>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-3">

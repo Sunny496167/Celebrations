@@ -20,6 +20,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { audioEngine } from '../../celebration-engine/audio/AudioEngine';
+import { EXPERIENCE_FORMAT_REGISTRY } from '../../celebration-engine/experiences/experienceRegistry';
 import { CelebrationRenderer } from '../../celebration-engine/renderer/CelebrationRenderer';
 import { apiFetch, getAuthToken } from '../../services/api';
 import type {
@@ -28,7 +29,9 @@ import type {
   CelebrationCategory,
   CelebrationConfig,
   CursorEffect,
+  ExperienceMode,
   ImageAnimationPreset,
+  ImageLayoutStyle,
   MusicTrack,
   SurpriseType,
   TemplateItem,
@@ -411,6 +414,49 @@ export function CelebrationBuilderPage() {
                         </span>
                       </div>
                       <p className="mt-1.5 text-xs text-white/60">{tpl.description}</p>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <h3 className="font-display text-lg font-semibold">Color Palette</h3>
+                <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  {[
+                    { name: 'Moonlit Neon', primary: '#FF2E93', secondary: '#EC4899', background: '#140510' },
+                    { name: 'Candlelight', primary: '#F59E0B', secondary: '#DC2626', background: '#120607' },
+                    { name: 'Dreamy Violet', primary: '#E879B9', secondary: '#8B5CF6', background: '#17152A' },
+                    { name: 'Royal Gold', primary: '#F59E0B', secondary: '#FDE68A', background: '#12100E' },
+                    { name: 'Cyber Neon', primary: '#22D3EE', secondary: '#F43F5E', background: '#09090B' },
+                    { name: 'Pastel Rose', primary: '#FB7185', secondary: '#34D399', background: '#131629' },
+                  ].map((pal) => (
+                    <button
+                      key={pal.name}
+                      type="button"
+                      onClick={() =>
+                        updateConfig((p) => ({
+                          ...p,
+                          theme: {
+                            ...p.theme,
+                            tokens: {
+                              ...p.theme.tokens,
+                              primary: pal.primary,
+                              secondary: pal.secondary,
+                              background: pal.background,
+                            },
+                          },
+                        }))
+                      }
+                      className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs ${
+                        config.theme.tokens.primary === pal.primary &&
+                        config.theme.tokens.background === pal.background
+                          ? 'border-pink-500 bg-pink-500/15'
+                          : 'border-white/10 bg-white/[0.03] hover:bg-white/[0.06]'
+                      }`}
+                    >
+                      <span className="h-3.5 w-3.5 rounded-full" style={{ backgroundColor: pal.primary }} />
+                      <span className="h-3.5 w-3.5 rounded-full" style={{ backgroundColor: pal.secondary }} />
+                      <span>{pal.name}</span>
                     </button>
                   ))}
                 </div>
@@ -921,6 +967,26 @@ export function CelebrationBuilderPage() {
                   </select>
                 </label>
 
+                <label className="space-y-1 text-xs">
+                  <span className="text-white/70">Experience Mode</span>
+                  <select
+                    value={config.layout.experienceMode ?? 'screens'}
+                    onChange={(e) =>
+                      updateConfig((p) => ({
+                        ...p,
+                        layout: { ...p.layout, experienceMode: e.target.value as ExperienceMode },
+                      }))
+                    }
+                    className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-xs"
+                  >
+                    {EXPERIENCE_FORMAT_REGISTRY.map((fmt) => (
+                      <option key={fmt.id} value={fmt.id}>
+                        {fmt.label} ({fmt.badge})
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
                 <label className="flex items-center gap-2 pt-5 text-xs">
                   <input
                     type="checkbox"
@@ -931,6 +997,81 @@ export function CelebrationBuilderPage() {
                   />
                   Autoplay Carousel
                 </label>
+              </div>
+
+              <div>
+                <span className="text-xs text-white/70">Image Section Editorial Layout</span>
+                <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {(
+                    [
+                      ['stamp-floral', 'Stamp Floral'],
+                      ['poster-bold', 'Bold Poster'],
+                      ['editorial-floral', 'Editorial Floral'],
+                      ['cinematic-strips', 'Cinematic Strips'],
+                      ['polaroid-stack', 'Polaroid Stack'],
+                      ['split-editorial', 'Split Editorial'],
+                      ['carousel', 'Classic Carousel'],
+                    ] as Array<[ImageLayoutStyle, string]>
+                  ).map(([styleId, label]) => (
+                    <button
+                      key={styleId}
+                      type="button"
+                      onClick={() =>
+                        updateConfig((p) => ({ ...p, layout: { ...p.layout, imageLayoutStyle: styleId } }))
+                      }
+                      className={`rounded-xl border px-3 py-2 text-left text-xs font-medium transition ${
+                        (config.layout.imageLayoutStyle ?? 'carousel') === styleId
+                          ? 'border-pink-500 bg-pink-500/15 text-white'
+                          : 'border-white/10 bg-white/[0.03] text-white/70 hover:bg-white/[0.06]'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <h3 className="font-display text-lg font-semibold">Color Palette</h3>
+                <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  {[
+                    { name: 'Moonlit Neon', primary: '#FF2E93', secondary: '#EC4899', background: '#140510' },
+                    { name: 'Candlelight', primary: '#F59E0B', secondary: '#DC2626', background: '#120607' },
+                    { name: 'Dreamy Violet', primary: '#E879B9', secondary: '#8B5CF6', background: '#17152A' },
+                    { name: 'Royal Gold', primary: '#F59E0B', secondary: '#FDE68A', background: '#12100E' },
+                    { name: 'Cyber Neon', primary: '#22D3EE', secondary: '#F43F5E', background: '#09090B' },
+                    { name: 'Pastel Rose', primary: '#FB7185', secondary: '#34D399', background: '#131629' },
+                  ].map((pal) => (
+                    <button
+                      key={pal.name}
+                      type="button"
+                      onClick={() =>
+                        updateConfig((p) => ({
+                          ...p,
+                          theme: {
+                            ...p.theme,
+                            tokens: {
+                              ...p.theme.tokens,
+                              primary: pal.primary,
+                              secondary: pal.secondary,
+                              background: pal.background,
+                            },
+                          },
+                        }))
+                      }
+                      className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs ${
+                        config.theme.tokens.primary === pal.primary &&
+                        config.theme.tokens.background === pal.background
+                          ? 'border-pink-500 bg-pink-500/15'
+                          : 'border-white/10 bg-white/[0.03] hover:bg-white/[0.06]'
+                      }`}
+                    >
+                      <span className="h-3.5 w-3.5 rounded-full" style={{ backgroundColor: pal.primary }} />
+                      <span className="h-3.5 w-3.5 rounded-full" style={{ backgroundColor: pal.secondary }} />
+                      <span>{pal.name}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           )}
@@ -964,6 +1105,9 @@ export function CelebrationBuilderPage() {
                       'fade-slide',
                       'blur-reveal',
                       'wave',
+                      'floating',
+                      'scale-pop',
+                      'shimmer',
                       'none',
                     ].map((opt) => (
                       <option key={opt} value={opt}>
@@ -1171,7 +1315,11 @@ export function CelebrationBuilderPage() {
                 <span>Live Preview ({previewMode})</span>
                 <span>/c/{config.slug}</span>
               </div>
-              <div className="h-[72vh] overflow-y-auto">
+              <div
+                className={`h-[72vh] ${
+                  config.layout.experienceMode === 'screens' ? 'overflow-hidden' : 'overflow-y-auto'
+                }`}
+              >
                 <CelebrationRenderer config={config} tracks={tracks} isPreview />
               </div>
             </div>

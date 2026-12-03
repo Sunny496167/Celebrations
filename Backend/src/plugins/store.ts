@@ -78,6 +78,7 @@ function createSeedData(): DatabaseSchema {
         interactiveSurprise: 'birthday-cake',
       },
       defaultLayout: {
+        imageLayoutStyle: 'poster-bold',
         carouselMode: 'coverflow',
         autoplay: false,
         sections: defaultSections,
@@ -111,6 +112,7 @@ function createSeedData(): DatabaseSchema {
         interactiveSurprise: 'gift-box',
       },
       defaultLayout: {
+        imageLayoutStyle: 'stamp-floral',
         carouselMode: 'fade',
         autoplay: true,
         sections: defaultSections,
@@ -144,6 +146,8 @@ function createSeedData(): DatabaseSchema {
         interactiveSurprise: 'balloon-release',
       },
       defaultLayout: {
+        experienceMode: 'screens',
+        imageLayoutStyle: 'cinematic-strips',
         carouselMode: '3d-carousel',
         autoplay: false,
         sections: defaultSections,
@@ -177,6 +181,8 @@ function createSeedData(): DatabaseSchema {
         interactiveSurprise: 'hidden-message',
       },
       defaultLayout: {
+        experienceMode: 'screens',
+        imageLayoutStyle: 'split-editorial',
         carouselMode: 'parallax',
         autoplay: false,
         sections: defaultSections,
@@ -210,6 +216,7 @@ function createSeedData(): DatabaseSchema {
         interactiveSurprise: 'surprise-photo',
       },
       defaultLayout: {
+        imageLayoutStyle: 'editorial-floral',
         carouselMode: 'horizontal',
         autoplay: true,
         sections: defaultSections,
@@ -243,8 +250,79 @@ function createSeedData(): DatabaseSchema {
         interactiveSurprise: 'gift-box',
       },
       defaultLayout: {
+        imageLayoutStyle: 'polaroid-stack',
         carouselMode: 'slideshow',
         autoplay: false,
+        sections: defaultSections,
+      },
+      createdAt: now,
+      updatedAt: now,
+    },
+    {
+      id: 'moonlit-memories',
+      name: 'Moonlit Memories',
+      category: 'birthday',
+      description: 'Neon-rose 6-chapter interactive experience with unlock screen, polaroids & candle surprise.',
+      version: 1,
+      isPremium: false,
+      status: 'published',
+      themeId: 'dreamy-pink',
+      defaultTokens: {
+        primary: '#FF2E93',
+        secondary: '#EC4899',
+        background: '#140510',
+        text: '#FFF1F7',
+        mutedText: '#F5B8D5',
+      },
+      defaultEffects: {
+        textAnimation: 'glow',
+        backgroundEffect: 'hearts',
+        backgroundIntensity: 'medium',
+        cursorEffect: 'heart-trail',
+        celebrationBurst: 'hearts',
+        burstTrigger: 'start',
+        interactiveSurprise: 'birthday-cake',
+      },
+      defaultLayout: {
+        experienceMode: 'screens',
+        imageLayoutStyle: 'polaroid-stack',
+        carouselMode: 'coverflow',
+        autoplay: false,
+        sections: defaultSections,
+      },
+      createdAt: now,
+      updatedAt: now,
+    },
+    {
+      id: 'letters-of-us',
+      name: 'Letters Of Us',
+      category: 'anniversary',
+      description: 'Candlelight amber & crimson storytelling with glowing jar of hearts, countdown & letter.',
+      version: 1,
+      isPremium: false,
+      status: 'published',
+      themeId: 'royal-gold',
+      defaultTokens: {
+        primary: '#F59E0B',
+        secondary: '#DC2626',
+        background: '#120607',
+        text: '#FEF3C7',
+        mutedText: '#D6B69C',
+      },
+      defaultEffects: {
+        textAnimation: 'fade-slide',
+        backgroundEffect: 'stars',
+        backgroundIntensity: 'medium',
+        cursorEffect: 'sparkle-trail',
+        celebrationBurst: 'sparkles',
+        burstTrigger: 'start',
+        interactiveSurprise: 'hidden-message',
+      },
+      defaultLayout: {
+        experienceMode: 'screens',
+        imageLayoutStyle: 'editorial-floral',
+        carouselMode: 'fade',
+        autoplay: true,
         sections: defaultSections,
       },
       createdAt: now,
@@ -520,6 +598,19 @@ class LocalStore {
       try {
         const raw = fs.readFileSync(DB_FILE, 'utf-8');
         this.data = JSON.parse(raw) as DatabaseSchema;
+        const seed = createSeedData();
+        let dirty = false;
+        for (const tpl of seed.templates) {
+          const existingIdx = this.data.templates.findIndex((t) => t.id === tpl.id);
+          if (existingIdx === -1) {
+            this.data.templates.push(tpl);
+            dirty = true;
+          } else if (!this.data.templates[existingIdx].defaultLayout?.imageLayoutStyle) {
+            this.data.templates[existingIdx].defaultLayout = tpl.defaultLayout;
+            dirty = true;
+          }
+        }
+        if (dirty) this.save();
       } catch {
         this.data = createSeedData();
         this.save();

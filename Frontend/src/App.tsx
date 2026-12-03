@@ -7,6 +7,7 @@ import { CelebrationBuilderPage } from './modules/builder/CelebrationBuilderPage
 import { DashboardPage } from './modules/dashboard/DashboardPage';
 import { LandingPage } from './modules/landing/LandingPage';
 import { PublicCelebrationPage } from './modules/public/PublicCelebrationPage';
+import { TemplatesPage } from './modules/templates/TemplatesPage';
 
 function ProtectedRoute({ children, adminOnly = false }: { children: React.ReactNode; adminOnly?: boolean }) {
   const { user, loading } = useAuth();
@@ -22,6 +23,7 @@ export function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<LandingPage />} />
+          <Route path="/templates" element={<TemplatesPage />} />
           <Route path="/auth" element={<AuthPage />} />
           <Route path="/c/:slug" element={<PublicCelebrationPage />} />
           <Route

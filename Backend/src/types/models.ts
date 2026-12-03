@@ -3,7 +3,9 @@ import type {
   CAROUSEL_MODES,
   CELEBRATION_CATEGORIES,
   CURSOR_EFFECTS,
+  EXPERIENCE_MODES,
   IMAGE_ANIMATION_PRESETS,
+  IMAGE_LAYOUT_STYLES,
   SURPRISE_TYPES,
   TEXT_ANIMATION_PRESETS,
   THEME_IDS,
@@ -13,6 +15,8 @@ export type CelebrationCategory = (typeof CELEBRATION_CATEGORIES)[number];
 export type ImageAnimationPreset = (typeof IMAGE_ANIMATION_PRESETS)[number];
 export type TextAnimationPreset = (typeof TEXT_ANIMATION_PRESETS)[number];
 export type CarouselMode = (typeof CAROUSEL_MODES)[number];
+export type ExperienceMode = (typeof EXPERIENCE_MODES)[number];
+export type ImageLayoutStyle = (typeof IMAGE_LAYOUT_STYLES)[number];
 export type ThemeId = (typeof THEME_IDS)[number];
 export type BackgroundEffect = (typeof BACKGROUND_EFFECTS)[number];
 export type CursorEffect = (typeof CURSOR_EFFECTS)[number];
@@ -106,6 +110,8 @@ export interface CelebrationRecord {
     fadeIn: boolean;
   };
   layout: {
+    experienceMode?: ExperienceMode;
+    imageLayoutStyle?: ImageLayoutStyle;
     carouselMode: CarouselMode;
     autoplay: boolean;
     sections: CelebrationSectionConfig[];

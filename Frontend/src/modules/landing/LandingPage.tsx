@@ -19,7 +19,9 @@ import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../app/providers/AuthProvider';
 import { BackgroundEffects } from '../../celebration-engine/effects/BackgroundEffects';
+import { TypingText } from '../../components/reactbits/AnimatedText';
 import { SpotlightCard } from '../../components/reactbits/SpotlightCard';
+import { AnimationAndCarouselShowcase } from './components/AnimationAndCarouselShowcase';
 import { HeroShowcase } from './components/HeroShowcase';
 import { LaptopMockup } from './components/LaptopMockup';
 import { Navbar } from './components/Navbar';
@@ -167,8 +169,18 @@ export function LandingPage() {
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-[#C4B8D9] sm:text-lg">
-              Create stunning, animated celebration websites for birthdays, New Year, anniversaries and more — with
-              photos, music, animations, and AI-generated wishes.
+              Create stunning, animated celebration websites for{' '}
+              <TypingText
+                phrases={[
+                  'magical birthdays 🎂',
+                  'New Year countdowns 🎆',
+                  'romantic anniversaries ❤️',
+                  'unforgettable weddings 💐',
+                  'best-friend surprises 🤝',
+                ]}
+                className="font-semibold text-white"
+              />{' '}
+              — with photos, music, animations, and AI-generated wishes.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -353,6 +365,9 @@ export function LandingPage() {
             </ul>
           </div>
         </section>
+
+        {/* 7B. INTERACTIVE TEXT ANIMATION & MULTI-CAROUSEL PLAYGROUND */}
+        <AnimationAndCarouselShowcase />
 
         {/* 8. PRICING SECTION */}
         <section id="pricing" className="pb-24">
