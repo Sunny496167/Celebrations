@@ -537,10 +537,10 @@ export function LandingPage() {
           <div>
             <h4 className="font-display text-xs font-semibold uppercase tracking-wider text-white">Product</h4>
             <ul className="mt-3 space-y-2 text-xs">
-              <li><a href="#features" className="hover:text-white">Features</a></li>
-              <li><a href="#templates" className="hover:text-white">Templates</a></li>
-              <li><a href="#pricing" className="hover:text-white">Pricing</a></li>
-              <li><Link to="/c/rahul-birthday-2026" className="hover:text-white">Live Demo</Link></li>
+              <li><Link to="/features" className="hover:text-white">Features</Link></li>
+              <li><Link to="/templates" className="hover:text-white">Templates</Link></li>
+              <li><Link to="/about" className="hover:text-white">About Us</Link></li>
+              <li><Link to="/contact" className="hover:text-white">Contact</Link></li>
             </ul>
           </div>
 

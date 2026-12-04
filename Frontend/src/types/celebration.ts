@@ -3,6 +3,7 @@ export type CelebrationCategory =
   | 'new-year'
   | 'anniversary'
   | 'wedding'
+  | 'engagement'
   | 'friendship'
   | 'graduation'
   | 'valentines-day'
@@ -103,6 +104,8 @@ export type SurpriseType =
   | 'balloon-release'
   | 'surprise-photo';
 
+export type TemplatePricingTier = 'free' | 'semi' | 'paid';
+
 export interface User {
   id: string;
   name: string;
@@ -151,6 +154,14 @@ export interface CelebrationConfig {
   };
   sender: {
     name: string;
+  };
+  eventDetails?: {
+    eventTime?: string;
+    venueName?: string;
+    venueAddress?: string;
+    dressCode?: string;
+    rsvpEnabled?: boolean;
+    hostPhone?: string;
   };
   content: {
     title: string;
@@ -231,6 +242,16 @@ export interface TemplateItem {
   description: string;
   version: number;
   isPremium: boolean;
+  pricingTier: TemplatePricingTier;
+  priceInr: number;
+  tags: string[];
+  rating: number;
+  salesCount: number;
+  previewImage: string;
+  features: string[];
+  isInvitation: boolean;
+  screenCount?: number;
+  style?: 'romantic' | 'royal' | 'modern' | 'cute' | 'minimal' | 'cinematic';
   status: 'published' | 'retired';
   themeId: ThemeId;
   defaultTokens: {

@@ -1,19 +1,22 @@
 import {
   BarChart3,
   Copy,
+  CopyPlus,
   Edit3,
   ExternalLink,
+  Globe,
   LogOut,
   Plus,
+  QrCode,
   Shield,
   Sparkles,
   Trash2,
-  CopyPlus,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../app/providers/AuthProvider';
 import { AuroraBackground } from '../../components/reactbits/AuroraBackground';
+import { QRCodeCard } from '../../components/QRCodeCard';
 import { SpotlightCard } from '../../components/reactbits/SpotlightCard';
 import { apiFetch } from '../../services/api';
 import type { CelebrationConfig } from '../../types/celebration';
@@ -35,6 +38,7 @@ export function DashboardPage() {
   const [creating, setCreating] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [analyticsModal, setAnalyticsModal] = useState<{ title: string; data: AnalyticsSummary } | null>(null);
+  const [qrModal, setQrModal] = useState<CelebrationConfig | null>(null);
 
   const loadCelebrations = async () => {
     try {
@@ -161,20 +165,43 @@ export function DashboardPage() {
             <div className="grid gap-4 md:grid-cols-2">
               {celebrations.map((c) => (
                 <SpotlightCard key={c.id} className="p-5">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <span
-                        className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase ${
-                          c.status === 'published'
-                            ? 'bg-emerald-500/20 text-emerald-300'
-                            : 'bg-white/10 text-white/70'
-                        }`}
-                      >
-                        {c.status}
-                      </span>
-                      <h3 className="mt-2 font-display text-lg font-bold">{c.content.title}</h3>
+                  <div className="flex items-start gap-4">
+                    <div
+                      className="h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-black/40"
+                      style={{
+                        background: c.media?.[0]?.url
+                          ? undefined
+                          : `linear-gradient(135deg, ${c.theme?.tokens?.primary ?? '#F04CA8'}, ${
+                              c.theme?.tokens?.secondary ?? '#A855F7'
+                            })`,
+                      }}
+                    >
+                      {c.media?.[0]?.url && (
+                        <img
+                          src={c.media[0].url}
+                          alt={c.content.title}
+                          loading="lazy"
+                          className="h-full w-full object-cover"
+                        />
+                      )}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2">
+                        <span
+                          className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase ${
+                            c.status === 'published'
+                              ? 'bg-emerald-500/20 text-emerald-300'
+                              : 'bg-white/10 text-white/70'
+                          }`}
+                        >
+                          {c.status}
+                        </span>
+                        <span className="truncate text-[11px] text-white/45">{c.templateId}</span>
+                      </div>
+                      <h3 className="mt-1.5 truncate font-display text-lg font-bold">{c.content.title}</h3>
                       <p className="text-xs text-white/60">
                         For {c.recipient.name} • {c.category} • {c.viewCount} views
+                        {c.createdAt ? ` • ${new Date(c.createdAt).toLocaleDateString()}` : ''}
                       </p>
                     </div>
                   </div>
@@ -187,10 +214,25 @@ export function DashboardPage() {
                       <Edit3 className="h-3.5 w-3.5" /> Edit
                     </Link>
 
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        const endpoint =
+                          c.status === 'published'
+                            ? `/api/v1/celebrations/${c.id}/unpublish`
+                            : `/api/v1/celebrations/${c.id}/publish`;
+                        await apiFetch(endpoint, { method: 'POST' });
+                        void loadCelebrations();
+                      }}
+                      className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs hover:bg-white/10"
+                    >
+                      <Globe className="h-3.5 w-3.5" /> {c.status === 'published' ? 'Unpublish' : 'Publish'}
+                    </button>
+
                     {c.status === 'published' && (
                       <>
                         <a
-                          href={`/c/${c.slug}`}
+                          href={`/s/${c.slug}`}
                           target="_blank"
                           rel="noreferrer"
                           className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs hover:bg-white/10"
@@ -200,13 +242,20 @@ export function DashboardPage() {
                         <button
                           type="button"
                           onClick={() => {
-                            void navigator.clipboard.writeText(`${window.location.origin}/c/${c.slug}`);
+                            void navigator.clipboard.writeText(`${window.location.origin}/s/${c.slug}`);
                             setCopiedId(c.id);
                             setTimeout(() => setCopiedId(null), 1800);
                           }}
                           className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs hover:bg-white/10"
                         >
                           <Copy className="h-3.5 w-3.5" /> {copiedId === c.id ? 'Copied' : 'Copy URL'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setQrModal(c)}
+                          className="inline-flex items-center gap-1 rounded-lg border border-pink-400/30 bg-pink-500/15 px-3 py-1.5 text-xs text-pink-200 hover:bg-pink-500/25"
+                        >
+                          <QrCode className="h-3.5 w-3.5" /> QR
                         </button>
                       </>
                     )}
@@ -279,6 +328,29 @@ export function DashboardPage() {
             <button
               type="button"
               onClick={() => setAnalyticsModal(null)}
+              className="mt-5 w-full rounded-xl bg-white py-2.5 text-xs font-semibold text-black"
+            >
+              Close
+            </button>
+          </SpotlightCard>
+        </div>
+      )}
+
+      {qrModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+          <SpotlightCard className="w-full max-w-sm p-6 text-center">
+            <h3 className="font-display text-lg font-bold">{qrModal.content.title}</h3>
+            <p className="mt-1 text-xs text-white/60">Scan or download this printable QR code.</p>
+            <div className="mt-5 flex justify-center">
+              <QRCodeCard
+                url={`${window.location.origin}/s/${qrModal.slug}`}
+                filename={`${qrModal.slug}-qr.png`}
+                size={200}
+              />
+            </div>
+            <button
+              type="button"
+              onClick={() => setQrModal(null)}
               className="mt-5 w-full rounded-xl bg-white py-2.5 text-xs font-semibold text-black"
             >
               Close

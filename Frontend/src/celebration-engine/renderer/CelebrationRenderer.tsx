@@ -10,6 +10,7 @@ import { audioEngine } from '../audio/AudioEngine';
 import { BackgroundEffects } from '../effects/BackgroundEffects';
 import { triggerCelebrationBurst } from '../effects/burstEffect';
 import { CursorEffects } from '../effects/CursorEffects';
+import { INVITATION_TEMPLATE_IDS, InvitationExperienceRenderer } from '../experiences/InvitationExperienceRenderer';
 import { ScreenExperienceEngine } from '../experiences/ScreenExperienceEngine';
 import { ImageSectionRenderer } from '../sections/ImageSectionRenderer';
 import { InteractiveSurprise } from '../sections/InteractiveSurprise';
@@ -153,6 +154,10 @@ export function CelebrationRenderer({
 
   if (config.templateId === 'midnight-garden') {
     return <MidnightGardenExperience config={config} tracks={tracks} isPreview={isPreview} />;
+  }
+
+  if (INVITATION_TEMPLATE_IDS.has(config.templateId)) {
+    return <InvitationExperienceRenderer config={config} tracks={tracks} isPreview={isPreview} />;
   }
 
   if (config.layout?.experienceMode === 'screens') {

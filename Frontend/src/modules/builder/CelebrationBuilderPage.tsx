@@ -2,26 +2,35 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
+  CheckCircle2,
+  Copy,
   Eye,
+  ExternalLink,
   Globe,
   ImagePlus,
   Loader2,
+  Lock,
   Monitor,
   Music,
   Palette,
   Play,
+  Plus,
   RotateCcw,
+  Share2,
   Smartphone,
   Sparkles,
   Square,
+  Tablet,
   Trash2,
   Wand2,
 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { useAuth } from '../../app/providers/AuthProvider';
 import { audioEngine } from '../../celebration-engine/audio/AudioEngine';
 import { EXPERIENCE_FORMAT_REGISTRY } from '../../celebration-engine/experiences/experienceRegistry';
 import { CelebrationRenderer } from '../../celebration-engine/renderer/CelebrationRenderer';
+import { QRCodeCard } from '../../components/QRCodeCard';
 import { apiFetch, getAuthToken } from '../../services/api';
 import type {
   BackgroundEffect,
@@ -77,6 +86,7 @@ const THEME_PRESETS: Array<{ id: ThemeId; name: string; primary: string; seconda
 export function CelebrationBuilderPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { user, refreshUser } = useAuth();
 
   const [step, setStep] = useState(0);
   const [config, setConfig] = useState<CelebrationConfig | null>(null);
@@ -84,7 +94,9 @@ export function CelebrationBuilderPage() {
   const [tracks, setTracks] = useState<MusicTrack[]>([]);
   const [loading, setLoading] = useState(true);
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
-  const [previewMode, setPreviewMode] = useState<'desktop' | 'mobile' | 'closed'>('desktop');
+  const [previewMode, setPreviewMode] = useState<'desktop' | 'tablet' | 'mobile' | 'closed'>('desktop');
+  const [publishStage, setPublishStage] = useState<'idle' | 'generating' | 'ready'>('idle');
+  const [copiedShare, setCopiedShare] = useState(false);
 
   const [aiTone, setAiTone] = useState('emotional');
   const [aiNote, setAiNote] = useState('');
@@ -208,6 +220,7 @@ export function CelebrationBuilderPage() {
           tone: aiTone,
           language: config.recipient.language || 'English',
           contextNote: aiNote,
+          templateId: config.templateId,
         }),
       });
       updateConfig((prev) => ({
@@ -230,7 +243,13 @@ export function CelebrationBuilderPage() {
 
   const togglePublish = async () => {
     if (!config) return;
+    const isPublishingNow = config.status !== 'published';
+    if (isPublishingNow && (!config.recipient.name.trim() || !config.content.title.trim())) {
+      alert('Please fill in Recipient Name and Celebration Title before publishing.');
+      return;
+    }
     setPublishing(true);
+    if (isPublishingNow) setPublishStage('generating');
     try {
       await persistUpdate(config);
       const endpoint =
@@ -239,7 +258,11 @@ export function CelebrationBuilderPage() {
           : `/api/v1/celebrations/${config.id}/publish`;
       const updated = await apiFetch<CelebrationConfig>(endpoint, { method: 'POST' });
       setConfig(updated);
+      if (isPublishingNow) {
+        setPublishStage('ready');
+      }
     } catch (err) {
+      setPublishStage('idle');
       alert(err instanceof Error ? err.message : 'Failed to update publication status');
     } finally {
       setPublishing(false);
@@ -287,6 +310,14 @@ export function CelebrationBuilderPage() {
                 title="Desktop Preview"
               >
                 <Monitor className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setPreviewMode('tablet')}
+                className={`rounded-md p-1.5 ${previewMode === 'tablet' ? 'bg-pink-500 text-white' : 'text-white/60'}`}
+                title="Tablet Preview"
+              >
+                <Tablet className="h-4 w-4" />
               </button>
               <button
                 type="button"
@@ -536,6 +567,71 @@ export function CelebrationBuilderPage() {
                   </select>
                 </label>
               </div>
+
+              <div className="mt-6 border-t border-white/10 pt-5">
+                <h3 className="text-sm font-semibold text-white">Event &amp; Invitation Details</h3>
+                <p className="mt-0.5 text-xs text-white/55">
+                  Used in invitation templates (Weddings, Birthdays, Engagements, Baby Showers &amp; Festivals).
+                </p>
+                <div className="mt-3 grid gap-4 sm:grid-cols-2">
+                  <label className="space-y-1.5 text-xs">
+                    <span className="text-white/70">Event Time</span>
+                    <input
+                      value={config.eventDetails?.eventTime || ''}
+                      onChange={(e) =>
+                        updateConfig((p) => ({
+                          ...p,
+                          eventDetails: { ...p.eventDetails, eventTime: e.target.value },
+                        }))
+                      }
+                      placeholder="6:30 PM onwards"
+                      className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm"
+                    />
+                  </label>
+                  <label className="space-y-1.5 text-xs">
+                    <span className="text-white/70">Dress Code</span>
+                    <input
+                      value={config.eventDetails?.dressCode || ''}
+                      onChange={(e) =>
+                        updateConfig((p) => ({
+                          ...p,
+                          eventDetails: { ...p.eventDetails, dressCode: e.target.value },
+                        }))
+                      }
+                      placeholder="Royal Traditional / Festive Chic"
+                      className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm"
+                    />
+                  </label>
+                  <label className="space-y-1.5 text-xs">
+                    <span className="text-white/70">Venue Name</span>
+                    <input
+                      value={config.eventDetails?.venueName || ''}
+                      onChange={(e) =>
+                        updateConfig((p) => ({
+                          ...p,
+                          eventDetails: { ...p.eventDetails, venueName: e.target.value },
+                        }))
+                      }
+                      placeholder="The Grand Rosewood Lawn"
+                      className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm"
+                    />
+                  </label>
+                  <label className="space-y-1.5 text-xs">
+                    <span className="text-white/70">Venue Address</span>
+                    <input
+                      value={config.eventDetails?.venueAddress || ''}
+                      onChange={(e) =>
+                        updateConfig((p) => ({
+                          ...p,
+                          eventDetails: { ...p.eventDetails, venueAddress: e.target.value },
+                        }))
+                      }
+                      placeholder="14 Heritage Avenue, Garden District"
+                      className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm"
+                    />
+                  </label>
+                </div>
+              </div>
             </div>
           )}
 
@@ -561,6 +657,27 @@ export function CelebrationBuilderPage() {
               </div>
 
               <div className="rounded-xl border border-violet-500/30 bg-violet-500/10 p-4 space-y-3">
+                {templates.find((t) => t.id === config.templateId)?.pricingTier === 'semi' &&
+                  user?.planId === 'free' && (
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-400/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+                      <span className="flex items-center gap-1.5">
+                        <Lock className="h-3.5 w-3.5" /> Semi Template: Website is free, AI generation requires Pro.
+                      </span>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          await apiFetch('/api/v1/users/me', {
+                            method: 'PATCH',
+                            body: JSON.stringify({ planId: 'single' }),
+                          });
+                          await refreshUser();
+                        }}
+                        className="rounded-md bg-amber-400/20 px-2.5 py-1 font-semibold text-amber-100 hover:bg-amber-400/30"
+                      >
+                        Unlock Pro (Demo)
+                      </button>
+                    </div>
+                  )}
                 <div className="flex flex-wrap items-center gap-3">
                   <select
                     value={aiTone}
@@ -582,7 +699,11 @@ export function CelebrationBuilderPage() {
                   <button
                     type="button"
                     onClick={handleAiGenerate}
-                    disabled={aiLoading}
+                    disabled={
+                      aiLoading ||
+                      (templates.find((t) => t.id === config.templateId)?.pricingTier === 'semi' &&
+                        user?.planId === 'free')
+                    }
                     className="inline-flex items-center gap-1.5 rounded-lg bg-violet-600 px-4 py-2 text-xs font-semibold hover:bg-violet-500 disabled:opacity-50"
                   >
                     <Wand2 className="h-3.5 w-3.5" />
@@ -946,8 +1067,20 @@ export function CelebrationBuilderPage() {
                 </label>
 
                 <label className="space-y-1 text-xs">
-                  <span className="text-white/70">Carousel Style</span>
+                  <span className="flex items-center justify-between text-white/70">
+                    <span>Carousel Style</span>
+                    {templates.find((t) => t.id === config.templateId)?.pricingTier === 'semi' &&
+                      user?.planId === 'free' && (
+                        <span className="inline-flex items-center gap-1 text-[10px] text-amber-300">
+                          <Lock className="h-3 w-3" /> Pro Only
+                        </span>
+                      )}
+                  </span>
                   <select
+                    disabled={
+                      templates.find((t) => t.id === config.templateId)?.pricingTier === 'semi' &&
+                      user?.planId === 'free'
+                    }
                     value={config.layout.carouselMode}
                     onChange={(e) =>
                       updateConfig((p) => ({
@@ -955,7 +1088,7 @@ export function CelebrationBuilderPage() {
                         layout: { ...p.layout, carouselMode: e.target.value as CarouselMode },
                       }))
                     }
-                    className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-xs"
+                    className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-xs disabled:opacity-50"
                   >
                     <option value="coverflow">Coverflow</option>
                     <option value="horizontal">Horizontal Slider</option>
@@ -1199,7 +1332,7 @@ export function CelebrationBuilderPage() {
                 <label className="space-y-1 text-xs">
                   <span className="text-white/70">Custom URL Slug</span>
                   <div className="flex items-center rounded-xl border border-white/15 bg-black/40 px-3">
-                    <span className="text-white/40">/c/</span>
+                    <span className="text-white/40">/s/</span>
                     <input
                       value={config.slug}
                       onChange={(e) => updateConfig((p) => ({ ...p, slug: e.target.value.toLowerCase() }))}
@@ -1212,19 +1345,40 @@ export function CelebrationBuilderPage() {
                   <span className="text-white/70">Visibility</span>
                   <select
                     value={config.visibility}
-                    onChange={(e) =>
+                    onChange={(e) => {
+                      const nextVis = e.target.value as 'public' | 'unlisted' | 'password';
                       updateConfig((p) => ({
                         ...p,
-                        visibility: e.target.value as 'public' | 'unlisted' | 'password',
-                      }))
-                    }
+                        visibility: nextVis,
+                        settings: { ...p.settings, passwordProtected: nextVis === 'password' },
+                      }));
+                    }}
                     className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2.5 text-sm"
                   >
                     <option value="public">Public</option>
                     <option value="unlisted">Unlisted (only with link)</option>
+                    <option value="password">Password Protected</option>
                   </select>
                 </label>
               </div>
+
+              {config.visibility === 'password' && (
+                <label className="block space-y-1 text-xs">
+                  <span className="text-white/70">Access Password</span>
+                  <input
+                    type="password"
+                    value={config.settings.password || ''}
+                    onChange={(e) =>
+                      updateConfig((p) => ({
+                        ...p,
+                        settings: { ...p.settings, passwordProtected: true, password: e.target.value },
+                      }))
+                    }
+                    placeholder="Enter a secret password for guests"
+                    className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm"
+                  />
+                </label>
+              )}
 
               <div className="flex flex-wrap gap-5 text-xs">
                 <label className="flex items-center gap-2">
@@ -1266,7 +1420,7 @@ export function CelebrationBuilderPage() {
                       Status: <span className="capitalize text-pink-400">{config.status}</span>
                     </div>
                     <div className="text-xs text-white/60">
-                      Share URL: {window.location.origin}/c/{config.slug}
+                      Share URL: {window.location.origin}/s/{config.slug}
                     </div>
                   </div>
                   <button
@@ -1307,13 +1461,17 @@ export function CelebrationBuilderPage() {
         {previewMode !== 'closed' && (
           <div
             className={`hidden lg:block ${
-              previewMode === 'mobile' ? 'w-[390px]' : 'w-[540px] xl:w-[620px]'
+              previewMode === 'mobile'
+                ? 'w-[390px]'
+                : previewMode === 'tablet'
+                  ? 'w-[480px] xl:w-[540px]'
+                  : 'w-[540px] xl:w-[620px]'
             } shrink-0`}
           >
             <div className="sticky top-28 overflow-hidden rounded-3xl border border-white/15 bg-black shadow-2xl">
               <div className="flex items-center justify-between border-b border-white/10 bg-white/5 px-4 py-2 text-xs text-white/60">
                 <span>Live Preview ({previewMode})</span>
-                <span>/c/{config.slug}</span>
+                <span>/s/{config.slug}</span>
               </div>
               <div
                 className={`h-[72vh] ${
@@ -1326,6 +1484,113 @@ export function CelebrationBuilderPage() {
           </div>
         )}
       </div>
+
+      {/* Generating / Publish Success Modal */}
+      {publishStage !== 'idle' && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md">
+          {publishStage === 'generating' ? (
+            <div className="w-full max-w-md rounded-3xl border border-white/15 bg-[#16102B] p-8 text-center shadow-2xl">
+              <Loader2 className="mx-auto h-10 w-10 animate-spin text-[#F04CA8]" />
+              <h2 className="mt-4 font-display text-2xl font-bold">Generating Website...</h2>
+              <ul className="mt-5 space-y-2.5 text-left text-xs text-white/80">
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-400" /> Preparing your template
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-400" /> Binding your details and photos
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-400" /> Personalizing content &amp; animations
+                </li>
+                <li className="flex items-center gap-2">
+                  <Loader2 className="h-4 w-4 animate-spin text-[#F04CA8]" /> Publishing your unique URL &amp; QR code
+                </li>
+              </ul>
+            </div>
+          ) : (
+            <div className="w-full max-w-2xl rounded-3xl border border-white/15 bg-[#16102B] p-6 shadow-2xl sm:p-8">
+              <div className="text-center">
+                <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-400" />
+                <h2 className="mt-3 font-display text-2xl font-bold sm:text-3xl">Your Website is Ready!</h2>
+                <p className="mt-1 text-xs text-white/65 sm:text-sm">
+                  Share your personalized celebration link or printable QR code with friends and family.
+                </p>
+              </div>
+
+              <div className="mt-6 grid items-center gap-6 rounded-2xl border border-white/10 bg-black/30 p-5 sm:grid-cols-[1fr_auto]">
+                <div className="space-y-3">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-white/60">Public Share Link</div>
+                  <div className="flex items-center gap-2 rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs">
+                    <span className="flex-1 truncate text-white">{`${window.location.origin}/s/${config.slug}`}</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        void navigator.clipboard.writeText(`${window.location.origin}/s/${config.slug}`);
+                        setCopiedShare(true);
+                        setTimeout(() => setCopiedShare(false), 1800);
+                      }}
+                      className="inline-flex items-center gap-1 rounded-lg bg-white/10 px-2.5 py-1 font-semibold hover:bg-white/20"
+                    >
+                      <Copy className="h-3 w-3" /> {copiedShare ? 'Copied!' : 'Copy'}
+                    </button>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    <a
+                      href={`https://wa.me/?text=${encodeURIComponent(
+                        `Check out this special celebration website I made for you: ${window.location.origin}/s/${config.slug}`
+                      )}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500"
+                    >
+                      <Share2 className="h-3.5 w-3.5" /> Share via WhatsApp
+                    </a>
+                    <a
+                      href={`/s/${config.slug}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#F04CA8] to-[#A855F7] px-4 py-2 text-xs font-semibold text-white"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" /> Open Website
+                    </a>
+                  </div>
+                </div>
+
+                <QRCodeCard
+                  url={`${window.location.origin}/s/${config.slug}`}
+                  filename={`${config.slug}-qr.png`}
+                  size={150}
+                />
+              </div>
+
+              <div className="mt-6 grid grid-cols-3 gap-3 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setPublishStage('idle')}
+                  className="rounded-xl border border-white/15 bg-white/5 py-2.5 font-semibold hover:bg-white/10"
+                >
+                  Edit Details
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/templates')}
+                  className="inline-flex items-center justify-center gap-1 rounded-xl border border-white/15 bg-white/5 py-2.5 font-semibold hover:bg-white/10"
+                >
+                  <Plus className="h-3.5 w-3.5" /> Create Another
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/dashboard')}
+                  className="rounded-xl bg-white py-2.5 font-semibold text-black hover:bg-white/90"
+                >
+                  My Creations
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

@@ -7,6 +7,7 @@ import type {
   IMAGE_ANIMATION_PRESETS,
   IMAGE_LAYOUT_STYLES,
   SURPRISE_TYPES,
+  TEMPLATE_PRICING_TIERS,
   TEXT_ANIMATION_PRESETS,
   THEME_IDS,
 } from '../schemas/celebration.js';
@@ -21,6 +22,7 @@ export type ThemeId = (typeof THEME_IDS)[number];
 export type BackgroundEffect = (typeof BACKGROUND_EFFECTS)[number];
 export type CursorEffect = (typeof CURSOR_EFFECTS)[number];
 export type SurpriseType = (typeof SURPRISE_TYPES)[number];
+export type TemplatePricingTier = (typeof TEMPLATE_PRICING_TIERS)[number];
 
 export type PlanId = 'free' | 'single' | 'creator';
 export type UserRole = 'user' | 'admin';
@@ -77,6 +79,14 @@ export interface CelebrationRecord {
   };
   sender: {
     name: string;
+  };
+  eventDetails?: {
+    eventTime?: string;
+    venueName?: string;
+    venueAddress?: string;
+    dressCode?: string;
+    rsvpEnabled?: boolean;
+    hostPhone?: string;
   };
   content: {
     title: string;
@@ -156,6 +166,16 @@ export interface TemplateRecord {
   description: string;
   version: number;
   isPremium: boolean;
+  pricingTier: TemplatePricingTier;
+  priceInr: number;
+  tags: string[];
+  rating: number;
+  salesCount: number;
+  previewImage: string;
+  features: string[];
+  isInvitation: boolean;
+  screenCount?: number;
+  style?: 'romantic' | 'royal' | 'modern' | 'cute' | 'minimal' | 'cinematic';
   status: 'published' | 'retired';
   themeId: ThemeId;
   defaultTokens: {
@@ -212,6 +232,15 @@ export interface ReportRecord {
   createdAt: string;
 }
 
+export interface ContactSubmissionRecord {
+  id: string;
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  createdAt: string;
+}
+
 export interface DatabaseSchema {
   users: UserRecord[];
   celebrations: CelebrationRecord[];
@@ -220,4 +249,5 @@ export interface DatabaseSchema {
   analytics: AnalyticsEventRecord[];
   aiUsage: AiUsageRecord[];
   reports: ReportRecord[];
+  contacts?: ContactSubmissionRecord[];
 }

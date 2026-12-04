@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aarav &amp; Riya – Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#5a0a1a;--wine2:#3a0610;--cream:#f6ead3;--paper:#f3e3c4;--gold:#c9a15a;--rose:#b04a5a;--green:#1f4a30;--ink:#6b1224;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--wine2);color:var(--cream);font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;line-height:1.5}
+.script{font-family:'Great Vibes','Brush Script MT',cursive;font-weight:400}
+.sans{font-family:'Jost',system-ui,sans-serif}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;gap:28px;padding:10px 28px;background:rgba(58,6,16,.92);backdrop-filter:blur(6px);border-bottom:1px solid rgba(201,161,90,.3)}
+nav .logo{font-size:30px;color:var(--gold);margin-right:auto}
+nav a{color:var(--cream);text-decoration:none;font-family:'Jost',sans-serif;font-size:14px;padding:6px 14px;border-radius:4px}
+nav a:hover,nav a:focus-visible{background:var(--wine);outline:1px solid var(--gold)}
+.tune{border:1px solid var(--gold);border-radius:30px;padding:4px 6px 4px 14px;font:13px 'Jost',sans-serif;display:flex;gap:10px;align-items:center;background:var(--wine)}
+.tune button{width:28px;height:28px;border-radius:50%;border:0;background:var(--cream);color:var(--wine);cursor:pointer}
+section{position:relative;padding:56px 24px;text-align:center;overflow:hidden}
+.wrap{max-width:1000px;margin:0 auto;position:relative}
+.vel{background:radial-gradient(ellipse at 30% 0,#7a1228,var(--wine) 55%,var(--wine2))}
+.pap{background:linear-gradient(var(--paper),var(--cream));color:var(--ink)}
+h2{font-size:clamp(38px,5vw,52px);margin:0 0 8px;color:var(--gold);line-height:1.1}
+.pap h2{color:var(--ink)}
+.btn{display:inline-block;font:500 15px 'Jost',sans-serif;border:0;border-radius:30px;padding:12px 28px;cursor:pointer;text-decoration:none;background:var(--cream);color:var(--wine)}
+.btn.dark{background:var(--wine);color:var(--cream)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:20px;align-items:center;min-height:480px}
+.names{font-size:clamp(56px,8vw,92px);line-height:1;color:var(--gold);margin:8px 0}
+.date{display:inline-block;border:1px solid var(--gold);padding:6px 22px;margin:14px 0 22px;font-family:'Jost',sans-serif;font-size:17px}
+.env{width:240px;height:170px;margin:auto;background:linear-gradient(135deg,#f5e8cf,#e5cfa5);transform:rotate(-14deg);box-shadow:0 18px 30px rgba(0,0,0,.45);position:relative;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.env::before{content:"";position:absolute;inset:0;background:linear-gradient(#0000,#0000),conic-gradient(from 0deg at 50% 0,#0000 0 0);border-top:85px solid #efddb8;border-left:120px solid transparent;border-right:120px solid transparent;height:0}
+.seal{position:absolute;left:50%;top:62px;width:58px;height:58px;margin-left:-29px;border-radius:50%;background:radial-gradient(#a61a30,#6a0a18);display:grid;place-items:center;color:var(--gold);font-size:22px;box-shadow:0 4px 8px rgba(0,0,0,.4);z-index:2}
+.photo{aspect-ratio:3/4;border-radius:120px 120px 8px 8px;border:3px solid var(--gold);background:linear-gradient(160deg,#c98f78,#7a1228);display:grid;place-items:end center;padding-bottom:20px;font:italic 15px 'Cormorant Garamond',serif;color:var(--cream);max-width:260px;margin:auto}
+/* invitation card */
+.card{max-width:900px;margin:0 auto;border:2px solid var(--gold);outline:1px solid rgba(201,161,90,.6);outline-offset:-9px;padding:36px 40px;display:grid;grid-template-columns:1.3fr 1px 1fr;gap:34px;align-items:center;background:var(--paper);color:var(--ink);text-align:center}
+.card .div{background:var(--gold);align-self:stretch}
+.info{text-align:left;font-family:'Jost',sans-serif;font-size:16px}
+.info p{margin:0;padding:12px 0;border-bottom:1px solid rgba(201,161,90,.6)}
+.info p:last-child{border:0}
+.info small{display:block;opacity:.8}
+/* venue */
+.venue .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-items:center}
+.frame{aspect-ratio:16/9;border:6px solid var(--cream);transform:rotate(1.5deg);background:linear-gradient(#0f1a3a,#3a2a3a 55%,#b9792f);box-shadow:0 12px 24px rgba(0,0,0,.5);position:relative}
+.frame::after{content:"";position:absolute;left:25%;right:25%;bottom:0;height:45%;background:linear-gradient(#e9c98a,#a8702e);border-radius:50% 50% 0 0/60% 60% 0 0}
+/* events */
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:34px;position:relative}
+.tl::before{content:"";position:absolute;top:28px;left:10%;right:10%;border-top:1px solid var(--gold)}
+.ev{position:relative}
+.ico{width:56px;height:56px;border-radius:50%;background:var(--wine);color:var(--gold);display:grid;place-items:center;margin:0 auto 12px;font-size:24px;border:2px solid var(--gold)}
+.ev b{display:block;font-family:'Jost',sans-serif;font-size:15px}
+.ev span{font-size:15px;line-height:1.3;display:block}
+/* story */
+.story .wrap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;align-items:center}
+.polaroid{background:var(--cream);padding:8px 8px 26px;box-shadow:0 10px 20px rgba(0,0,0,.5);transform:rotate(-4deg)}
+.polaroid:nth-child(3){transform:rotate(4deg)}
+.polaroid i{display:block;aspect-ratio:4/5;background:linear-gradient(150deg,#e1a98e,#8c1c34)}
+/* rsvp */
+.rsvp .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:30px;text-align:left}
+.box{border:1px solid var(--gold);padding:24px;background:rgba(255,255,255,.25)}
+.box h2{font-size:42px;text-align:center}
+label{display:block;font:14px 'Jost',sans-serif;margin:10px 0 4px}
+input[type=text],select{width:100%;padding:10px;border:1px solid var(--gold);border-radius:4px;background:#fffaf0;font:15px 'Jost',sans-serif;color:var(--ink)}
+.radios{display:flex;gap:18px;font:15px 'Jost',sans-serif;margin:12px 0}
+.radios label{display:inline;margin:0}
+#ok{display:none;text-align:center;font-size:24px;padding:30px 0}
+.dress{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.sw{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.sw div{text-align:center;font:13px 'Jost',sans-serif}
+.sw i{display:block;width:50px;height:50px;border-radius:50%;border:2px solid var(--gold);margin:0 auto 4px}
+.add ul{list-style:none;padding:0;margin:10px 0 18px;font:15px 'Jost',sans-serif}
+.add li{padding:7px 0}
+footer{padding:80px 24px;text-align:center;background:radial-gradient(ellipse at 50% 100%,#7a1228,var(--wine2))}
+footer .script.big{font-size:clamp(60px,9vw,96px);color:var(--gold)}
+@media(max-width:800px){nav a{display:none}nav .tune{margin-left:auto}.hero .wrap,.venue .wrap,.story .wrap,.rsvp .wrap,.card,.dress{grid-template-columns:1fr}.card .div{height:1px}.tl{grid-template-columns:1fr 1fr;row-gap:24px}.tl::before{display:none}.env{margin:20px auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<nav>
+<span class="logo script" aria-label="A and R">A ❦ R</span>
+<a href="#home">Home</a><a href="#invitation">Invitation</a><a href="#venue">Venue</a><a href="#events">Events</a><a href="#gallery">Gallery</a><a href="#rsvp">RSVP</a>
+<div class="tune"><span>Our Wedding Tune</span><button id="play" aria-label="Play wedding tune">▶</button></div>
+</nav>
+
+<section class="vel hero" id="home"><div class="wrap">
+<div><div class="env" role="img" aria-label="Sealed wedding invitation envelope"><div class="seal script">AR</div></div></div>
+<div><div class="script" style="font-size:26px;color:var(--gold)">Together with their Families</div>
+<div class="names script">Aarav &amp; Riya</div>
+<div>Invite you to celebrate their<br>Wedding Ceremony</div>
+<div class="date">📅 27 April 2025</div><br>
+<a class="btn" href="#invitation">Open Invitation →</a></div>
+<div class="photo">Aarav &amp; Riya</div>
+</div></section>
+
+<section class="pap" id="invitation"><div class="card">
+<div><div class="script" style="font-size:42px">The Wedding Invitation</div>
+<p>With the blessings of our parents, we are delighted to invite you to the wedding of</p>
+<div class="script" style="font-size:66px;line-height:1">Aarav &amp; Riya</div><div style="color:var(--gold)">♡</div></div>
+<div class="div"></div>
+<div class="info"><p>📅 Sunday, 27 April 2025</p><p>🕕 6:00 PM Onwards</p><p>📍 <b>The Grand Palace</b><small>Civil Lines, Jaipur, Rajasthan</small></p></div>
+</div></section>
+
+<section class="vel venue" id="venue"><div class="wrap">
+<div><div class="script" style="font-size:44px;color:var(--gold)">Wedding Venue</div>
+<div class="script" style="font-size:52px;margin:6px 0">The Grand Palace</div>
+<p>📍 Civil Lines, Jaipur, Rajasthan - 302001</p>
+<a class="btn" style="background:var(--paper)" href="https://www.google.com/maps/search/?api=1&query=Civil+Lines+Jaipur" target="_blank" rel="noopener">Get Directions ↗</a></div>
+<div class="frame" role="img" aria-label="The Grand Palace lit up at dusk"></div>
+</div></section>
+
+<section class="pap" id="events"><div class="wrap">
+<h2 class="script">Our Wedding Events</h2>
+<div class="tl">
+<div class="ev"><div class="ico">👥</div><b>6:00 PM<br>Guest Arrival</b><span>Welcome our dear guests</span></div>
+<div class="ev"><div class="ico">🥂</div><b>6:30 PM<br>Welcome Ceremony</b><span>Traditional welcome with families</span></div>
+<div class="ev"><div class="ico">💍</div><b>7:30 PM<br>Wedding Rituals</b><span>Sacred vows and celebrations</span></div>
+<div class="ev"><div class="ico">🍴</div><b>9:00 PM<br>Dinner</b><span>A delightful feast together</span></div>
+<div class="ev"><div class="ico">🎵</div><b>10:00 PM<br>Reception</b><span>Music, dance and a night to remember</span></div>
+</div></div></section>
+
+<section class="vel story" id="gallery"><div class="wrap">
+<div class="polaroid"><i></i></div>
+<div><div class="script" style="font-size:48px;color:var(--gold)">Our Love Story</div>
+<p>From a chance meeting to a lifetime together, our journey has been filled with love, friendship, and countless beautiful moments.</p>
+<a class="btn" style="background:var(--paper)" href="#gallery">🖼 View Our Gallery</a></div>
+<div class="polaroid"><i></i></div>
+</div></section>
+
+<section class="pap rsvp" id="rsvp"><div class="wrap">
+<div class="box"><h2 class="script">RSVP</h2>
+<form id="f" style="text-align:left"><p style="text-align:center;margin:0">Kindly confirm your presence</p>
+<label for="n">Full name</label><input id="n" type="text" required>
+<label for="c">Phone / Email</label><input id="c" type="text" required>
+<label for="g">Number of attendees</label><select id="g"><option>1</option><option>2</option><option>3</option><option>4+</option></select>
+<div class="radios">Will you attend? <label><input type="radio" name="a" checked> Yes</label> <label><input type="radio" name="a"> No</label></div>
+<label for="m">Meal preference</label><select id="m"><option>Vegetarian</option><option>Non-vegetarian</option><option>Vegan</option></select>
+<p style="text-align:center"><button class="btn dark" type="submit">Submit RSVP →</button></p></form>
+<div id="ok" class="script">Thank you! Your RSVP is received.</div></div>
+<div class="box dress"><div><h2 class="script">Dress Code</h2><p style="text-align:center;margin:0">We would love to see you dressed in our wedding colors.</p>
+<div class="sw"><div><i style="background:#6b0a1a"></i>Burgundy</div><div><i style="background:#f6ead3"></i>Ivory</div><div><i style="background:#d6a94a"></i>Gold</div><div><i style="background:#b04a5a"></i>Rose</div><div><i style="background:var(--green)"></i>Deep Green</div></div></div>
+<div class="add"><div class="script" style="font-size:30px">Additional Information</div>
+<ul><li>🎁 Your blessings are our greatest gift.</li><li>🚗 Valet parking will be available.</li><li>✏️ Feel free to reach out for any assistance.</li></ul>
+<a class="btn dark" href="#home">⬇ Download Invitation</a></div></div>
+</div></section>
+
+<footer><div class="script" style="font-size:clamp(56px,8vw,84px);color:var(--cream)">Thank You</div>
+<p>With love and gratitude, we look forward to celebrating this special day with you.</p>
+<div class="script big">Aarav &amp; Riya</div></footer>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();this.style.display='none';document.getElementById('ok').style.display='block'});
+var p=document.getElementById('play');p.addEventListener('click',function(){var on=p.dataset.on!=='1';p.dataset.on=on?'1':'0';p.textContent=on?'❚❚':'▶'});
+</script>
+</body></html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anniversary Surprise</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#6b0f24;--wine2:#3e0612;--cream:#f8ecd9;--gold:#d9ac62;--rose:#a3283f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;line-height:1.5;color:var(--wine);background:var(--cream);overflow-x:hidden}
+.s{font-family:'Great Vibes','Brush Script MT',cursive;font-weight:400}
+.w{max-width:1060px;margin:0 auto;padding:0 20px;position:relative}
+svg.r{position:absolute;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(60,0,10,.4))}
+.pt{position:absolute;width:16px;height:22px;background:#a3162f;border-radius:50% 0 50% 50%;opacity:.85;pointer-events:none}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;gap:6px;align-items:center;padding:8px 24px;background:rgba(251,241,224,.95);backdrop-filter:blur(8px);border-bottom:1px solid rgba(217,172,98,.4)}
+nav .logo{font-size:30px;margin-right:auto;display:flex;align-items:center;gap:8px}
+nav a{color:var(--wine);text-decoration:none;padding:8px 18px;border-radius:20px;font-weight:600;font-size:17px}
+nav a.on{background:linear-gradient(var(--rose),var(--wine));color:#fff;box-shadow:0 3px 8px rgba(107,15,36,.4)}
+nav a:hover,nav a:focus-visible{outline:1px solid var(--gold)}
+.mus{width:38px;height:38px;border-radius:50%;border:2px solid var(--wine);display:grid;place-items:center;margin-left:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gold);border-radius:30px;padding:12px 32px;font:700 19px 'Cormorant Garamond',serif;color:#fff;cursor:pointer;text-decoration:none;background:linear-gradient(var(--rose),var(--wine));box-shadow:0 6px 16px rgba(107,15,36,.4)}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:30px 0 26px;background:radial-gradient(circle at 80% 25%,rgba(255,236,190,.9),transparent 40%),radial-gradient(circle at 20% 90%,rgba(255,200,150,.5),transparent 35%),linear-gradient(#f2dcc2,#f9eddc)}
+.hero::before,.hero::after{content:"";position:absolute;top:0;width:19%;height:75%;background:repeating-linear-gradient(90deg,#5a0a1c 0 12px,#8a1a34 12px 26px,#4a0616 26px 36px);opacity:.92}
+.hero::before{left:0;clip-path:polygon(0 0,100% 0,40% 100%,0 80%);}
+.hero::after{right:0;clip-path:polygon(0 0,100% 0,100% 80%,60% 100%)}
+.lights{position:absolute;inset:0;background:radial-gradient(circle,#fff6c8 0 2px,transparent 3px) 0 0/46px 46px;opacity:.55;mask-image:linear-gradient(#000 0,transparent 55%);-webkit-mask-image:linear-gradient(#000 0,transparent 55%)}
+.hero .w{display:grid;grid-template-columns:1.1fr 1.1fr 1fr;gap:20px;align-items:center;min-height:360px;z-index:2}
+.pol{position:relative;background:#fffaf0;padding:12px 12px 14px;transform:rotate(-6deg);box-shadow:0 18px 36px rgba(60,0,10,.5);max-width:350px;margin:10px auto 0 0}
+.pol .im{display:block;width:100%;aspect-ratio:1/1.02}
+.ph-bg{background:linear-gradient(160deg,var(--c1,#6d7a4a),var(--c2,#c58a5a))}
+.im svg{display:block;width:100%;height:100%}
+h1{margin:0;font-size:clamp(58px,7.4vw,90px);line-height:.92;font-weight:400;text-align:center;text-shadow:0 2px 0 rgba(255,255,255,.5)}
+.mid{text-align:center}
+.mid p{margin:14px 0 18px;font-size:21px}
+.dec{position:relative;height:340px}
+.lt{position:absolute;bottom:34px;border:3px solid #b98a3e;border-radius:10px 10px 6px 6px;background:radial-gradient(circle at 50% 62%,#fff1b8 0 14%,#f6c45a 40%,#a96a1f);box-shadow:0 0 36px rgba(255,200,90,.9),inset 0 0 14px rgba(120,60,0,.5)}
+.lt::before{content:"";position:absolute;left:28%;right:28%;top:-20px;height:20px;border:3px solid #b98a3e;border-bottom:0;border-radius:14px 14px 0 0}
+.lt::after{content:"♡";position:absolute;top:34%;left:0;right:0;text-align:center;color:#fff;font-size:30px;text-shadow:0 0 8px #f90}
+.gb{position:absolute;right:-6px;bottom:30px;width:120px;height:92px;background:linear-gradient(#fff,#efe0cf);box-shadow:0 8px 14px rgba(60,0,10,.4)}
+.gb::before{content:"";position:absolute;left:44%;width:12%;top:0;bottom:0;background:#a3162f}
+.gb::after{content:"";position:absolute;left:0;right:0;top:36%;height:12%;background:#a3162f}
+.cd{position:absolute;bottom:34px;width:36px;height:46px;background:linear-gradient(90deg,#fff,#f0e6d6);border-radius:4px}
+/* strip */
+.strip{position:relative;z-index:3;display:grid;grid-template-columns:repeat(6,1fr);max-width:910px;margin:20px auto 0;background:linear-gradient(rgba(150,40,60,.92),rgba(100,15,35,.95));border:1px solid rgba(217,172,98,.8);border-radius:50px;padding:16px 0;text-align:center;color:var(--cream);font-weight:600;font-size:16px;box-shadow:0 12px 26px rgba(74,8,23,.35)}
+.strip div+div{border-left:1px solid rgba(217,172,98,.45)}
+.strip span{display:block;font-size:26px}
+/* journey */
+.jr{position:relative;overflow:hidden;padding:30px 0 40px;text-align:center;background:linear-gradient(#f9eddc,#f6e6cd)}
+h2{font-size:clamp(42px,5.5vw,58px);margin:0;font-weight:400}
+.sub{margin:0 0 24px}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);position:relative;max-width:860px;margin:auto}
+.tl::before{content:"";position:absolute;top:29px;left:10%;right:10%;border-top:1px solid var(--rose)}
+.ico{width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c23a54,var(--wine));border:2px solid var(--gold);color:var(--gold);display:grid;place-items:center;margin:0 auto 12px;font-size:24px;position:relative;box-shadow:0 0 0 4px #f8ecd9}
+.tl b{display:block;font-size:21px}.tl small{font-size:18px}
+/* memories */
+.mem{position:relative;overflow:hidden;color:var(--cream);text-align:center;padding:12px 0 34px;background:repeating-linear-gradient(100deg,rgba(0,0,0,.18) 0 40px,transparent 40px 90px,rgba(255,120,140,.12) 90px 130px),radial-gradient(ellipse at 30% 0,#8f1a34,var(--wine) 55%,var(--wine2))}
+.mem h2{color:var(--cream);font-size:46px}
+.car{display:flex;align-items:center;gap:14px;justify-content:center;margin-top:6px}
+.arr{width:46px;height:46px;border-radius:50%;border:1px solid var(--cream);background:rgba(0,0,0,.25);color:#fff;font-size:24px;cursor:pointer;flex:none}
+.track{display:flex;gap:16px;align-items:center;justify-content:center;flex:1;overflow:hidden;padding:20px 0}
+.ph{flex:none;width:150px;background:#fffaf0;padding:6px 6px 10px;box-shadow:0 10px 22px rgba(0,0,0,.5);transition:.35s;transform:rotate(var(--r,0deg)) scale(.92);cursor:pointer;border:0;position:relative}
+.ph .im{aspect-ratio:1/.9;display:block}
+.ph.on{width:196px;transform:scale(1.04);box-shadow:0 0 0 2px #ff9aa8,0 0 28px 8px rgba(255,110,140,.7)}
+.ph.on::after{content:"▶";position:absolute;left:50%;top:44%;width:42px;height:42px;margin:-21px;border-radius:50%;background:rgba(0,0,0,.45);border:2px solid #fff;color:#fff;display:grid;place-items:center;font-size:15px}
+.dots i{display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.35);margin:0 4px}.dots i.on{background:#fff}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:center;margin-top:20px;text-align:left;position:relative}
+.note{background:linear-gradient(#f9ecd0,#ecd5aa);color:#4a2a26;padding:34px 40px 36px 54px;border-radius:4px 22px 6px 24px;box-shadow:0 16px 32px rgba(0,0,0,.5);position:relative;clip-path:polygon(0 3%,4% 0,30% 2%,60% 0,100% 2%,98% 40%,100% 97%,70% 100%,40% 98%,0 100%)}
+.note h3{margin:0 0 4px;font-size:46px;color:var(--wine);font-weight:400}
+.note p{margin:6px 0;font-style:italic;font-size:21px}
+.note input{font:inherit;border:0;border-bottom:2px solid var(--rose);background:transparent;color:inherit;width:140px;font-weight:700;font-style:italic}
+.wax{position:absolute;left:20px;top:-6px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c4263f,#6b0f24);display:grid;place-items:center;color:var(--gold);box-shadow:0 4px 8px rgba(0,0,0,.45);z-index:2}
+.pen{position:absolute;left:8px;bottom:-20px;width:14px;height:190px;background:linear-gradient(90deg,#3a0610,#8a1a34,#2a0410);border-radius:7px 7px 2px 2px;transform:rotate(18deg);box-shadow:0 6px 10px rgba(0,0,0,.5);z-index:2}
+.gift{text-align:center;position:relative}
+.box{position:relative;width:250px;height:210px;margin:20px auto 0}
+.rb{position:absolute;top:10px;left:-40px;right:-40px;height:150px;border:12px solid #f0a07a;border-radius:50%;opacity:.8;z-index:1;border-bottom-color:transparent;border-top-color:#f6b890}
+.card{position:absolute;left:34px;right:34px;top:20px;height:130px;border-radius:50% 50% 12px 12px;background:radial-gradient(#fff6dc,#f6d9a0);color:var(--wine);display:grid;place-items:center;font-size:32px;line-height:1;transition:.6s;z-index:2;box-shadow:0 0 36px 10px rgba(255,210,120,.75);transform:rotate(-8deg)}
+.lid{position:absolute;top:84px;left:-8px;right:-8px;height:40px;background:linear-gradient(#c23a54,#8a1830);border-radius:6px;transition:.6s;transform-origin:left top;z-index:4}
+.bod{position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(90deg,#8a1830,#b3304a,#7a1228);z-index:3}
+.bod::before{content:"";position:absolute;left:44%;width:12%;top:0;bottom:0;background:linear-gradient(90deg,#e8a860,#ffd890,#e8a860)}
+.gift.open .lid{transform:rotate(-34deg) translateY(-14px)}
+.gift.open .card{transform:translateY(-44px) rotate(-8deg)}
+#rev{min-height:30px;margin-top:10px;font-weight:700;font-size:21px}
+.player{display:flex;align-items:center;gap:20px;padding:14px 28px;margin-top:30px;border:1px solid rgba(217,172,98,.7);border-radius:50px;background:rgba(255,200,210,.12);text-align:left;position:relative;z-index:2}
+.disc{width:64px;height:64px;border-radius:8px;flex:none;overflow:hidden}
+.disc.spin{animation:sp 6s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.pi{flex:1;min-width:0}.pi small{opacity:.85;font-size:17px}
+.pb{height:6px;border-radius:3px;background:rgba(255,255,255,.25);margin-top:8px;overflow:hidden}.pb i{display:block;height:100%;width:0;background:#ff9aa8}
+.ct{display:flex;align-items:center;gap:12px}
+.ct button{border:0;background:none;color:#fff;font-size:20px;cursor:pointer}
+.ct .pp{width:54px;height:54px;border-radius:50%;background:var(--cream);color:var(--wine);box-shadow:0 0 18px rgba(255,150,170,.8)}
+.tm{font-size:13px;white-space:nowrap}
+.end{position:relative;overflow:hidden;padding:70px 20px 90px;text-align:center;background:radial-gradient(ellipse at 50% 100%,#e6a8a0,var(--cream) 70%)}
+.end .s{font-size:clamp(44px,6.4vw,70px);position:relative;z-index:2}
+.inf{font-size:70px;color:var(--rose);line-height:.5;position:relative;z-index:2}
+.fx{position:fixed;pointer-events:none;z-index:20;font-size:24px;animation:up 2.4s ease-out forwards}
+@keyframes up{to{transform:translateY(-70vh) rotate(40deg);opacity:0}}
+@media(max-width:820px){nav a:not(.btn):not(.on){display:none}.hero .w,.two{grid-template-columns:1fr}.dec{display:none}.pol{margin:10px auto}.strip{grid-template-columns:1fr 1fr 1fr;border-radius:28px;row-gap:12px}.strip div:nth-child(4){border-left:0}.tl{grid-template-columns:1fr 1fr;row-gap:22px}.tl::before{display:none}.ph:not(.on){display:none}.player{flex-wrap:wrap;border-radius:28px}.pen{display:none}.hero::before,.hero::after{width:12%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="rg" cx="50%" cy="45%"><stop offset="0" stop-color="#d4213f"/><stop offset=".6" stop-color="#9b1230"/><stop offset="1" stop-color="#5e0818"/></radialGradient>
+<symbol id="rose" viewBox="0 0 120 120"><ellipse cx="30" cy="92" rx="26" ry="12" fill="#2f5a34" transform="rotate(-25 30 92)"/><ellipse cx="92" cy="92" rx="26" ry="12" fill="#3d6b3c" transform="rotate(25 92 92)"/><circle cx="60" cy="58" r="46" fill="url(#rg)"/><circle cx="60" cy="58" r="33" fill="none" stroke="#6e0b20" stroke-width="3"/><path d="M30 55c10-24 50-26 60 0M36 72c14 14 40 14 52-4M48 46c8-8 22-6 24 6s-14 16-20 8" fill="none" stroke="#e8495f" stroke-width="3" stroke-linecap="round" opacity=".8"/><circle cx="60" cy="58" r="10" fill="#7a0e24"/></symbol>
+<symbol id="rosew" viewBox="0 0 120 120"><ellipse cx="30" cy="92" rx="26" ry="12" fill="#3d6b3c" transform="rotate(-25 30 92)"/><circle cx="60" cy="58" r="44" fill="#f4e6d0"/><circle cx="60" cy="58" r="32" fill="none" stroke="#d9c3a2" stroke-width="3"/><path d="M32 55c10-22 48-24 58 0M38 72c12 12 38 12 48-4M50 48c8-8 20-6 22 6" fill="none" stroke="#c9ad88" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="couple" viewBox="0 0 200 200"><ellipse cx="70" cy="190" rx="52" ry="62" fill="#efe0c6"/><ellipse cx="138" cy="192" rx="50" ry="60" fill="#8f1a34"/><circle cx="84" cy="82" r="30" fill="#e5b090"/><path d="M52 80c-4-40 52-48 66-10-20-10-40-8-52 10z" fill="#2a1a16"/><circle cx="126" cy="88" r="28" fill="#eab898"/><path d="M96 84c-6-44 56-50 62-4 0 10-6 20-8 22-4-20-26-30-54-18z" fill="#1f1210"/><circle cx="148" cy="62" r="9" fill="#f6e8d0"/></symbol>
+</defs></svg>
+
+<nav><span class="logo s"><svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true"><path d="M17 10C12 0 2 2 2 10s10 10 15 0 15-10 15 0-10 10-15 0z" fill="none" stroke="#a3283f" stroke-width="2"/></svg>Anniversary Surprise</span>
+<a class="on" href="#home">Home</a><a href="#journey">Our Journey</a><a href="#memories">Memories</a><a href="#message">Message</a><a href="#surprise">Surprise</a><span class="mus" aria-hidden="true">♫</span>
+<a class="btn" style="padding:8px 22px;font-size:17px;color:#fff" href="#message">Create Yours →</a></nav>
+
+<header class="hero" id="home"><div class="lights"></div>
+<div class="w">
+<div class="pol"><div class="im ph-bg" role="img" aria-label="Couple photo placeholder" style="--c1:#7d8650;--c2:#d09a62"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMax slice"><use href="#couple"/></svg></div>
+<svg class="r" style="left:-50px;top:-46px;width:130px;height:130px" viewBox="0 0 120 120"><use href="#rose"/></svg>
+<svg class="r" style="left:-20px;top:30px;width:70px;height:70px" viewBox="0 0 120 120"><use href="#rosew"/></svg>
+<svg class="r" style="right:-30px;bottom:-40px;width:120px;height:120px" viewBox="0 0 120 120"><use href="#rose"/></svg>
+<div style="position:absolute;right:-20px;bottom:-24px;width:150px;height:30px;background:linear-gradient(90deg,transparent,#a3162f 30%,#c4263f 60%,transparent);border-radius:50%;transform:rotate(-8deg);z-index:0"></div></div>
+<div class="mid"><h1 class="s" style="color:var(--wine)">Happy<br>Marriage<br>Anniversary ♡</h1>
+<p>Celebrating another year of love, trust, togetherness and a beautiful journey ♡</p>
+<button class="btn" id="go">▶ Start the Journey</button></div>
+<div class="dec" aria-hidden="true">
+<div class="lt" style="left:8%;width:84px;height:150px"></div><div class="lt" style="left:48%;width:60px;height:104px;bottom:34px"></div>
+<div class="cd" style="left:64%;height:56px"></div><div class="cd" style="left:22%;width:30px;height:36px;bottom:14px"></div>
+<svg class="r" style="right:-24px;top:-6px;width:150px;height:150px" viewBox="0 0 120 120"><use href="#rose"/></svg>
+<svg class="r" style="right:70px;top:30px;width:90px;height:90px" viewBox="0 0 120 120"><use href="#rose"/></svg>
+<div class="gb"></div>
+<span class="pt" style="left:10%;bottom:6px;transform:rotate(30deg)"></span><span class="pt" style="left:40%;bottom:0;transform:rotate(-40deg)"></span><span class="pt" style="left:70%;bottom:10px;transform:rotate(70deg)"></span></div>
+</div>
+<span class="pt" style="left:32%;top:90px;transform:rotate(30deg)"></span><span class="pt" style="left:52%;top:60px;transform:rotate(-30deg);width:12px;height:16px"></span><span class="pt" style="left:66%;top:120px;transform:rotate(60deg)"></span>
+<div class="w"><div class="strip"><div><span>🖼</span>Our Journey</div><div><span>📷</span>Photo Gallery</div><div><span>🎵</span>Our Song</div><div><span>✉️</span>Love Message</div><div><span>🎁</span>Surprise</div><div><span>♡</span>Best Wishes</div></div></div>
+</header>
+
+<section class="jr" id="journey">
+<svg class="r" style="left:-30px;top:20px;width:130px;height:130px" viewBox="0 0 120 120"><use href="#rose"/></svg>
+<svg class="r" style="left:20px;top:110px;width:90px;height:90px" viewBox="0 0 120 120"><use href="#rosew"/></svg>
+<span class="pt" style="right:8%;top:20px;transform:rotate(50deg)"></span><span class="pt" style="right:3%;top:90px;transform:rotate(-20deg)"></span>
+<div class="w"><h2 class="s">❦ Our Beautiful Journey ❦</h2><p class="sub">A timeline of our love and togetherness ♡</p>
+<div class="tl">
+<div><div class="ico">💍</div><b>Wedding Day</b><small>12 Feb 2020</small></div>
+<div><div class="ico">⌂</div><b>Our Home</b><small>Mar 2021</small></div>
+<div><div class="ico">♡</div><b>New Beginnings</b><small>Aug 2022</small></div>
+<div><div class="ico">👪</div><b>Our Family</b><small>Dec 2023</small></div>
+<div><div class="ico">∞</div><b>Together Always</b><small>… ♡</small></div>
+</div></div></section>
+
+<section class="mem" id="memories"><div class="w"><h2 class="s">❦ Our Precious Memories ♡</h2>
+<div class="car"><button class="arr" id="pv" aria-label="Previous photo">‹</button><div class="track" id="tr"></div><button class="arr" id="nx" aria-label="Next photo">›</button></div>
+<div class="dots" id="dt"></div>
+<div class="two" id="message">
+<div class="note"><div class="wax">♡</div><h3 class="s">A Message for You ♡</h3>
+<p>Dear <input id="nm" value="Love" aria-label="Name for the message">,</p>
+<p>Thank you for being my constant support, my happiness, and my home. This journey with you has been the most beautiful part of my life. I'm so grateful for your love, patience, and presence in every moment. Here's to many more years together… ♡</p>
+<svg class="r" style="right:-10px;bottom:-14px;width:80px;height:80px" viewBox="0 0 120 120"><use href="#rose"/></svg></div>
+<div class="pen" aria-hidden="true"></div>
+<div class="gift" id="surprise"><div class="box"><div class="rb"></div><div class="card s">A Little<br>Surprise<br>For You ♡</div><div class="lid"></div><div class="bod"></div></div>
+<button class="btn" id="og" style="margin-top:-6px;position:relative;z-index:5;background:rgba(60,0,15,.55);box-shadow:0 0 18px rgba(255,150,170,.6)">🎁 Open Surprise</button><div id="rev" aria-live="polite"></div></div>
+</div>
+<div class="player"><div class="disc" id="ds"><div class="im ph-bg" style="width:64px;height:64px;--c1:#f0a070;--c2:#a03a6a"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMax slice"><use href="#couple"/></svg></div></div>
+<div class="pi"><b style="font-size:23px">Our Anniversary Song</b><br><small>A song for our special journey ♡</small><div class="pb"><i id="pg"></i></div></div>
+<div class="ct"><button aria-label="Previous">⏮</button><button class="pp" id="pp" aria-label="Play">▶</button><button aria-label="Next">⏭</button></div><span class="tm" id="tm">0:00 / 4:28</span></div>
+</div></section>
+
+<footer class="end"><div class="inf" aria-hidden="true">∞</div><div class="s">To Many More Years Together ♡</div>
+<svg class="r" style="left:-30px;bottom:-20px;width:190px;height:190px" viewBox="0 0 120 120"><use href="#rose"/></svg>
+<svg class="r" style="left:110px;bottom:-30px;width:130px;height:130px" viewBox="0 0 120 120"><use href="#rosew"/></svg>
+<svg class="r" style="right:-30px;bottom:-20px;width:200px;height:200px" viewBox="0 0 120 120"><use href="#rose"/></svg>
+<svg class="r" style="right:150px;bottom:-30px;width:120px;height:120px" viewBox="0 0 120 120"><use href="#rosew"/></svg></footer>
+
+<script>
+var cs=[["#8a6a4a","#c07a5a"],["#e8905a","#6a3a5a"],["#7d8650","#d09a62"],["#ff9a5a","#4a1a3a"],["#9a6a3a","#d4708a"]];
+var i=2,tr=document.getElementById('tr'),dt=document.getElementById('dt');
+function draw(){tr.innerHTML='';dt.innerHTML='';cs.forEach(function(c,k){var b=document.createElement('button');b.className='ph'+(k===i?' on':'');b.style.setProperty('--r',((k-2)*3)+'deg');b.setAttribute('aria-label','Photo '+(k+1));b.innerHTML='<div class="im ph-bg" style="--c1:'+c[0]+';--c2:'+c[1]+'"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMax slice"><use href="#couple"/></svg></div>';b.onclick=function(){i=k;draw()};tr.appendChild(b);var d=document.createElement('i');if(k===i)d.className='on';dt.appendChild(d)})}
+document.getElementById('pv').onclick=function(){i=(i+4)%5;draw()};document.getElementById('nx').onclick=function(){i=(i+1)%5;draw()};draw();
+function burst(){var em=['❤️','✨','🌹','💖','🕯️'];for(var k=0;k<22;k++){var s=document.createElement('span');s.className='fx';s.textContent=em[k%5];s.style.left=(10+Math.random()*80)+'vw';s.style.top=(60+Math.random()*35)+'vh';s.style.animationDelay=(Math.random()*.5)+'s';document.body.appendChild(s);setTimeout(function(x){x.remove()}.bind(null,s),3200)}}
+document.getElementById('go').onclick=function(){burst();document.getElementById('journey').scrollIntoView()};
+document.getElementById('og').onclick=function(){var g=document.querySelector('.gift');g.classList.toggle('open');var n=document.getElementById('nm').value;document.getElementById('rev').textContent=g.classList.contains('open')?'Happy Anniversary, '+n+'! I love you more every day ❤️':'';if(g.classList.contains('open'))burst()};
+var t=0,iv=null,pp=document.getElementById('pp');
+function fmt(s){return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
+pp.onclick=function(){if(iv){clearInterval(iv);iv=null;pp.textContent='▶';pp.setAttribute('aria-label','Play');document.getElementById('ds').classList.remove('spin')}else{pp.textContent='❚❚';pp.setAttribute('aria-label','Pause');document.getElementById('ds').classList.add('spin');iv=setInterval(function(){t=(t+1)%268;document.getElementById('pg').style.width=(t/268*100)+'%';document.getElementById('tm').textContent=fmt(t)+' / 4:28'},1000)}};
+</script>
+</body></html>

@@ -79,3 +79,82 @@ test('full celebration API lifecycle: login, create, update, publish, public fet
 
   await app.close();
 });
+
+test('marketplace tiers (free, semi, paid) and contact submission', async () => {
+  const app = buildApp();
+
+  const tplRes = await app.inject({ method: 'GET', url: '/api/v1/templates' });
+  assert.equal(tplRes.statusCode, 200);
+  const templates = tplRes.json().data as Array<{ id: string; pricingTier: string }>;
+  assert.ok(templates.some((t) => t.id === 'wedding-royal-vivah' && t.pricingTier === 'paid'));
+  assert.ok(templates.some((t) => t.id === 'wedding-floral-garden' && t.pricingTier === 'semi'));
+  assert.ok(templates.some((t) => t.id === 'birthday-confetti-bash' && t.pricingTier === 'free'));
+
+  // Register a free-plan user
+  const uniqueEmail = `freetier-${Date.now()}@example.com`;
+  const reg = await app.inject({
+    method: 'POST',
+    url: '/api/v1/auth/register',
+    payload: { name: 'Free User', email: uniqueEmail, password: 'password123' },
+  });
+  assert.equal(reg.statusCode, 201);
+  const { token } = reg.json().data;
+
+  // Paid template should be blocked on free plan
+  const paidAttempt = await app.inject({
+    method: 'POST',
+    url: '/api/v1/celebrations',
+    headers: { authorization: `Bearer ${token}` },
+    payload: { category: 'wedding', templateId: 'wedding-royal-vivah' },
+  });
+  assert.equal(paidAttempt.statusCode, 403);
+
+  // Semi template should succeed on free plan
+  const semiAttempt = await app.inject({
+    method: 'POST',
+    url: '/api/v1/celebrations',
+    headers: { authorization: `Bearer ${token}` },
+    payload: { category: 'wedding', templateId: 'wedding-floral-garden', recipientName: 'Aarav & Ananya' },
+  });
+  assert.equal(semiAttempt.statusCode, 201);
+  const semiCel = semiAttempt.json().data;
+
+  // AI generation on semi template should be blocked on free plan
+  const semiAiAttempt = await app.inject({
+    method: 'POST',
+    url: '/api/v1/ai/generate-message',
+    headers: { authorization: `Bearer ${token}` },
+    payload: {
+      category: 'wedding',
+      recipientName: 'Aarav & Ananya',
+      templateId: 'wedding-floral-garden',
+    },
+  });
+  assert.equal(semiAiAttempt.statusCode, 403);
+  assert.equal(semiAiAttempt.json().error.code, 'SEMI_AI_LOCKED');
+
+  // Changing carousel mode on semi template should be blocked on free plan
+  const semiCarouselAttempt = await app.inject({
+    method: 'PATCH',
+    url: `/api/v1/celebrations/${semiCel.id}`,
+    headers: { authorization: `Bearer ${token}` },
+    payload: { layout: { carouselMode: '3d-carousel', autoplay: true } },
+  });
+  assert.equal(semiCarouselAttempt.statusCode, 403);
+  assert.equal(semiCarouselAttempt.json().error.code, 'SEMI_CAROUSEL_LOCKED');
+
+  // Contact submission
+  const contactRes = await app.inject({
+    method: 'POST',
+    url: '/api/v1/contact',
+    payload: {
+      name: 'Test Sender',
+      email: 'sender@example.com',
+      subject: 'Custom Wedding Invite',
+      message: 'We would love a custom royal wedding invitation template.',
+    },
+  });
+  assert.equal(contactRes.statusCode, 201);
+
+  await app.close();
+});

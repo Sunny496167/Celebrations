@@ -4,11 +4,11 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../../../app/providers/AuthProvider';
 
 const NAV_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'Templates', href: '#templates' },
-  { label: 'Features', href: '#features' },
-  { label: 'Pricing', href: '#pricing' },
-  { label: 'About', href: '#about' },
+  { label: 'Home', to: '/' },
+  { label: 'Templates', to: '/templates' },
+  { label: 'Features', to: '/features' },
+  { label: 'About', to: '/about' },
+  { label: 'Contact', to: '/contact' },
 ];
 
 export function Navbar() {
@@ -28,25 +28,15 @@ export function Navbar() {
         </Link>
 
         <nav className="hidden items-center gap-7 md:flex" aria-label="Main navigation">
-          {NAV_LINKS.map((item) =>
-            item.label === 'Templates' ? (
-              <Link
-                key={item.label}
-                to="/templates"
-                className="text-sm font-medium text-[#C4B8D9] transition-colors hover:text-white"
-              >
-                {item.label}
-              </Link>
-            ) : (
-              <a
-                key={item.label}
-                href={item.href}
-                className="text-sm font-medium text-[#C4B8D9] transition-colors hover:text-white"
-              >
-                {item.label}
-              </a>
-            )
-          )}
+          {NAV_LINKS.map((item) => (
+            <Link
+              key={item.label}
+              to={item.to}
+              className="text-sm font-medium text-[#C4B8D9] transition-colors hover:text-white"
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
@@ -89,14 +79,14 @@ export function Navbar() {
         <div className="border-t border-white/10 bg-[#170F30]/95 px-6 py-4 backdrop-blur-xl md:hidden">
           <div className="flex flex-col gap-3">
             {NAV_LINKS.map((item) => (
-              <a
+              <Link
                 key={item.label}
-                href={item.href}
+                to={item.to}
                 onClick={() => setMobileOpen(false)}
                 className="py-1.5 text-sm font-medium text-[#C4B8D9] hover:text-white"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
             <div className="mt-2 flex gap-3 border-t border-white/10 pt-3">
               <Link

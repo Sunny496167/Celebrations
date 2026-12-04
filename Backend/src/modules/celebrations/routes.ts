@@ -40,6 +40,7 @@ function toPublicCelebration(c: CelebrationRecord) {
     visibility: c.visibility,
     recipient: c.recipient,
     sender: c.sender,
+    eventDetails: c.eventDetails,
     content: c.content,
     theme: c.theme,
     music: c.music,
@@ -115,10 +116,10 @@ export async function celebrationRoutes(app: FastifyInstance): Promise<void> {
     const template =
       store.db.templates.find((t) => t.id === parsed.data.templateId) ?? store.db.templates[0];
 
-    if (template.isPremium && !plan.premiumTemplates) {
+    if ((template.pricingTier === 'paid' || template.isPremium) && !plan.premiumTemplates) {
       return reply.code(403).send({
         success: false,
-        error: { code: 'PREMIUM_REQUIRED', message: 'This template requires an upgraded plan.' },
+        error: { code: 'PREMIUM_REQUIRED', message: 'This paid template requires an upgraded plan.' },
       });
     }
 
@@ -145,6 +146,17 @@ export async function celebrationRoutes(app: FastifyInstance): Promise<void> {
       sender: {
         name: user.name,
       },
+      ...(template.isInvitation
+        ? {
+            eventDetails: {
+              eventTime: '6:30 PM onwards',
+              venueName: 'The Grand Rosewood Lawn',
+              venueAddress: '14 Heritage Avenue, Garden District',
+              dressCode: 'Festive & Elegant',
+              rsvpEnabled: true,
+            },
+          }
+        : {}),
       content: {
         title,
         introduction: 'A little surprise crafted just for you.',
@@ -264,10 +276,10 @@ export async function celebrationRoutes(app: FastifyInstance): Promise<void> {
       if (!tpl) {
         return reply.code(400).send({ success: false, error: { code: 'INVALID_TEMPLATE', message: 'Unknown template.' } });
       }
-      if (tpl.isPremium && !plan.premiumTemplates) {
+      if ((tpl.pricingTier === 'paid' || tpl.isPremium) && !plan.premiumTemplates) {
         return reply.code(403).send({
           success: false,
-          error: { code: 'PREMIUM_REQUIRED', message: 'Upgrade your plan to use premium templates.' },
+          error: { code: 'PREMIUM_REQUIRED', message: 'Upgrade your plan to use paid templates.' },
         });
       }
       cel.templateId = tpl.id;
@@ -276,6 +288,7 @@ export async function celebrationRoutes(app: FastifyInstance): Promise<void> {
     if (data.visibility) cel.visibility = data.visibility;
     if (data.recipient) cel.recipient = { ...cel.recipient, ...data.recipient };
     if (data.sender) cel.sender = { ...cel.sender, ...data.sender };
+    if (data.eventDetails) cel.eventDetails = { ...cel.eventDetails, ...data.eventDetails };
     if (data.content) cel.content = { ...cel.content, ...data.content };
     if (data.theme) {
       cel.theme = {
@@ -286,7 +299,19 @@ export async function celebrationRoutes(app: FastifyInstance): Promise<void> {
       };
     }
     if (data.music) cel.music = { ...cel.music, ...data.music };
+    const activeTpl = store.db.templates.find((t) => t.id === cel.templateId);
+    const isSemiLocked = activeTpl?.pricingTier === 'semi' && !plan.allowSemiAiAndCarousel;
+
     if (data.layout) {
+      if (isSemiLocked && data.layout.carouselMode && data.layout.carouselMode !== cel.layout.carouselMode) {
+        return reply.code(403).send({
+          success: false,
+          error: {
+            code: 'SEMI_CAROUSEL_LOCKED',
+            message: 'Carousel customization on Semi templates requires a Pro plan.',
+          },
+        });
+      }
       cel.layout = {
         ...cel.layout,
         ...data.layout,
@@ -295,6 +320,15 @@ export async function celebrationRoutes(app: FastifyInstance): Promise<void> {
     }
     if (data.effects) cel.effects = { ...cel.effects, ...data.effects };
     if (data.media) {
+      if (isSemiLocked && data.media.length > 1) {
+        return reply.code(403).send({
+          success: false,
+          error: {
+            code: 'SEMI_CAROUSEL_LOCKED',
+            message: 'Multi-photo Carousel on Semi templates requires a Pro plan. Free tier supports 1 hero photo.',
+          },
+        });
+      }
       if (data.media.length > plan.maxImagesPerCelebration) {
         return reply.code(403).send({
           success: false,

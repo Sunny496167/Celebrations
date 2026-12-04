@@ -12,6 +12,7 @@ import { analyticsRoutes } from './modules/analytics/routes.js';
 import { authRoutes } from './modules/auth/routes.js';
 import { catalogRoutes } from './modules/catalog/routes.js';
 import { celebrationRoutes } from './modules/celebrations/routes.js';
+import { contactRoutes } from './modules/contact/routes.js';
 import { mediaRoutes } from './modules/media/routes.js';
 
 export function buildApp() {
@@ -57,6 +58,7 @@ export function buildApp() {
   app.register(mediaRoutes);
   app.register(aiRoutes);
   app.register(analyticsRoutes);
+  app.register(contactRoutes);
   app.register(adminRoutes);
 
   return app;

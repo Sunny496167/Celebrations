@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Valentine</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{script:['"Great Vibes"','"Brush Script MT"','cursive'],sans:['Quicksand','system-ui','sans-serif']}}}}</script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body,#root{height:100%;margin:0}
+body{background:#2a0612;color:#fff;font-family:Quicksand,system-ui,sans-serif;overflow:hidden}
+.neon{color:#ffe3ee;text-shadow:0 0 6px #ff7aa8,0 0 18px #ff2d75,0 0 38px #ff2d75}
+.glass{background:rgba(120,15,45,.45);border:1.5px solid rgba(255,120,170,.8);box-shadow:0 0 18px rgba(255,60,130,.55),inset 0 0 12px rgba(255,100,160,.2);backdrop-filter:blur(6px)}
+.btnx{border-radius:999px;padding:12px 30px;font-weight:700;font-size:18px;color:#fff;cursor:pointer}
+.btnx:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+.paper{background:linear-gradient(#fbf0d6,#ecd7ae);color:#4a2a26}
+.face{position:absolute;backface-visibility:hidden}
+::-webkit-scrollbar{width:0;height:0}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head><body>
+<div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@10.16.4/dist/framer-motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.js"></script>
+<script>
+const {useState,useEffect,useRef,useMemo}=React;
+const {motion,AnimatePresence}=Motion;
+const html=htm.bind(React.createElement);
+const TABS=['Home','Our Story','Memories','Message','Surprise'];
+const BG=[
+ 'radial-gradient(ellipse at 50% 100%,#d4507a 0,#7a1f4a 35%,#2e0a2e 75%)',
+ 'radial-gradient(ellipse at 30% 20%,#9a1d45,#5a0f28 55%,#2e0614)',
+ 'radial-gradient(ellipse at 50% 100%,#e0709a 0,#9c2652 40%,#3e0a24 85%)',
+ 'radial-gradient(ellipse at 50% 30%,#8a1530,#4a0a1c 60%,#240510)',
+ 'radial-gradient(ellipse at 50% 60%,#c01f4a,#6a0c2a 55%,#2a0612)',
+ 'linear-gradient(#5a1a5a 0,#b0305a 40%,#ff7a5a 75%,#ffb070 100%)'];
+const COLS=[['#7a8a50','#e09a5a'],['#e8905a','#5a2a4a'],['#8a4a5a','#f0a070'],['#ff9a5a','#3a1a3a'],['#6a4a6a','#e07a8a']];
+
+const Couple=({i=0,cls=''})=>html`<div class=${'overflow-hidden '+cls} style=${{background:`linear-gradient(160deg,${COLS[i%5][0]},${COLS[i%5][1]})`}}><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMax slice" class="block w-full h-full"><circle cx="${40+i*30}" cy="40" r="22" fill="#ffe2a8" opacity=".55"/><ellipse cx="68" cy="195" rx="52" ry="64" fill="#2a1519"/><ellipse cx="140" cy="196" rx="50" ry="60" fill="#a3283f"/><circle cx="86" cy="86" r="29" fill="#dba282"/><path d="M54 84c-4-42 54-48 66-8-20-10-40-8-52 8z" fill="#1c0f0d"/><circle cx="124" cy="92" r="27" fill="#e8b496"/><path d="M96 88c-6-46 58-52 62-4 0 12-6 22-8 24-4-22-26-32-54-20z" fill="#1a0e0c"/></svg></div>`;
+
+const Float=()=>{const it=useMemo(()=>Array.from({length:18},(_,i)=>({x:Math.random()*100,d:9+Math.random()*10,dl:Math.random()*9,s:12+Math.random()*18,h:i%3!==0})),[]);
+ return html`<div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">${it.map((p,i)=>html`<${motion.div} key=${i} initial=${{y:'105vh',opacity:0}} animate=${{y:'-12vh',x:[0,24,-24,0],opacity:[0,.85,.85,0],rotate:[0,180,360]}} transition=${{duration:p.d,delay:p.dl,repeat:Infinity,ease:'linear'}} style=${{left:p.x+'%',position:'absolute',fontSize:p.s,color:'#ff5c8a'}}>${p.h?'♥':html`<span style=${{display:'block',width:p.s*.7,height:p.s,background:'#c4183a',borderRadius:'50% 0 50% 50%'}}></span>`}<//>`)}</div>`};
+
+const Title=({children,cls=''})=>html`<h2 class=${'font-script text-center neon leading-tight '+cls} style=${{fontSize:'clamp(40px,7vw,64px)'}}>${children}</h2>`;
+
+function Welcome({name,setName,next}){
+ return html`<div class="min-h-full flex flex-col md:flex-row items-center justify-center gap-8 px-4 py-6 max-w-5xl mx-auto">
+ <${motion.div} initial=${{rotate:-14,y:40,opacity:0}} animate=${{rotate:-6,y:0,opacity:1}} transition=${{type:'spring',damping:12}} class="relative bg-white p-3 pb-4 shadow-2xl w-60 md:w-80 shrink-0" style=${{boxShadow:'0 0 40px rgba(255,60,130,.5),0 20px 40px rgba(0,0,0,.5)'}}>
+ <${Couple} i=${0} cls="aspect-[4/5]"/><span class="absolute -bottom-4 right-3 text-3xl neon">♡</span><span class="absolute -top-5 -left-4 text-4xl">🌸</span><//>
+ <div class="text-center">
+ <${motion.h1} initial=${{opacity:0,y:20}} animate=${{opacity:1,y:0}} transition=${{delay:.3}} class="font-script neon leading-none" style=${{fontSize:'clamp(46px,9vw,82px)'}}>Happy<br/>Valentine's Day ♡<//>
+ <div class="mx-auto my-5 inline-block px-10 py-2 font-script text-3xl text-white" style=${{background:'linear-gradient(90deg,#f08ab0,#ff5c94)',clipPath:'polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%)',boxShadow:'0 0 20px #ff4d8d'}}>To ${name||'My Special One'} ♡</div>
+ <p class="max-w-sm mx-auto text-pink-100/90">A little website to celebrate you, our love, and the beautiful journey we share ♡</p>
+ <div class="mt-4"><label class="sr-only" for="nm">Their name</label><input id="nm" value=${name} onInput=${e=>setName(e.target.value)} placeholder="Type their name (optional)" maxlength="24" class="glass rounded-full px-5 py-2 text-center placeholder-pink-200/70 w-64"/></div>
+ <${motion.button} whileHover=${{scale:1.06}} whileTap=${{scale:.95}} onClick=${next} class="btnx glass mt-5">▶ Start Our Story →<//>
+ </div></div>`}
+
+const MOM=[['How We Met','The day our story began… ♡'],['Growing Closer','From friends to something special ♡'],['Our Moments','The laughs, talks and late nights ♡'],['Today','Still falling for you, every single day ♡']];
+function Story(){
+ return html`<div class="min-h-full px-3 py-4 max-w-3xl mx-auto"><${Title}>Our Love Story ♡<//><p class="text-center text-pink-100/90 mb-5">Every love has a story, and here's ours…</p>
+ <div class="relative grid grid-cols-[1fr_30px_1fr] gap-y-5 items-center">
+ <div class="absolute left-1/2 top-4 bottom-4 border-l-2 border-dotted border-pink-300/70"></div>
+ ${MOM.map((m,k)=>{const L=k%2===0;const card=html`<${motion.div} initial=${{opacity:0,x:L?-50:50,rotate:0}} animate=${{opacity:1,x:0,rotate:L?-3:3}} transition=${{delay:.2+k*.25,type:'spring'}} whileHover=${{scale:1.05,rotate:0}} class=${'relative '+(L?'justify-self-end':'justify-self-start')}>
+ <${Couple} i=${k+1} cls="w-28 md:w-44 aspect-[4/3] border-4 border-white shadow-xl"/>
+ <div class=${'paper absolute -bottom-3 w-28 md:w-40 p-2 text-xs md:text-sm shadow-lg '+(L?'-right-8':'-left-8')} style=${{transform:'rotate(2deg)'}}><b class="font-script text-xl text-rose-800 block">${m[0]}</b>${m[1]}</div><//>`;
+ return html`<${React.Fragment} key=${k}>${L?card:html`<div></div>`}<${motion.div} initial=${{scale:0}} animate=${{scale:1}} transition=${{delay:.3+k*.25,type:'spring'}} class="text-2xl text-pink-400 text-center z-10 neon">♥<//>${L?html`<div></div>`:card}<//>`})}
+ </div></div>`}
+
+function Memories(){
+ const [i,setI]=useState(2);const go=d=>setI(v=>(v+d+5)%5);
+ return html`<div class="min-h-full flex flex-col items-center justify-center px-2 py-4"><${Title}>Our Precious Memories ♡<//><p class="text-pink-100/90 mb-4 text-center">A collection of moments that make our love so special ♡</p>
+ <${motion.div} data-swipe="1" drag="x" dragConstraints=${{left:0,right:0}} dragElastic=${.25} onDragEnd=${(e,inf)=>{if(inf.offset.x<-50)go(1);else if(inf.offset.x>50)go(-1)}} class="relative w-full max-w-3xl h-60 md:h-72 cursor-grab touch-pan-y">
+ ${[-2,-1,0,1,2].map(o=>{const k=(i+o+5)%5;const c=o===0;return html`<${motion.button} key=${k} aria-label=${'Memory '+(k+1)} onClick=${()=>setI(k)} animate=${{x:o*(window.innerWidth<640?105:150)+'px',scale:c?1.15:.85,rotate:o*3,opacity:Math.abs(o)===2&&window.innerWidth<640?0:1,zIndex:c?5:3-Math.abs(o)}} transition=${{type:'spring',stiffness:200,damping:22}} class="absolute left-1/2 top-4 -ml-[70px] md:-ml-[85px] w-[140px] md:w-[170px] bg-white p-1.5 pb-3 shadow-2xl border-0" style=${{boxShadow:c?'0 0 0 2px #ff7aa8,0 0 34px 8px rgba(255,60,130,.75)':'0 10px 20px rgba(0,0,0,.5)'}}><${Couple} i=${k} cls="aspect-square pointer-events-none"/>${c&&html`<span class="absolute inset-0 m-auto w-10 h-10 rounded-full bg-black/45 border-2 border-white grid place-items-center text-sm">♥</span>`}<//>`})}
+ <//>
+ <div class="flex items-center gap-4 mt-3"><button class="glass w-10 h-10 rounded-full" aria-label="Previous memory" onClick=${()=>go(-1)}>‹</button>${[0,1,2,3,4].map(k=>html`<button key=${k} aria-label=${'Go to memory '+(k+1)} onClick=${()=>setI(k)} class=${'w-2.5 h-2.5 rounded-full '+(k===i?'bg-white':'bg-white/40')}></button>`)}<button class="glass w-10 h-10 rounded-full" aria-label="Next memory" onClick=${()=>go(1)}>›</button></div>
+ <div class="flex items-end gap-10 mt-4 text-4xl"><span style=${{filter:'drop-shadow(0 0 10px #ff6a9a)'}}>📷</span><span class="neon text-5xl">♡</span><span style=${{filter:'drop-shadow(0 0 10px #ffd27a)'}}>🕯️</span></div></div>`}
+
+function Letter({name}){
+ const [open,setOpen]=useState(false);const [n,setN]=useState(0);
+ const text=`${name?'Dear '+name:'My Love'},\nYou make my world brighter, my days happier, and my heart fuller. Thank you for being you, for your love, care, and for always standing by my side. I'm so lucky to have you in my life. ♡`;
+ useEffect(()=>{if(!open){setN(0);return}const t=setInterval(()=>setN(v=>{if(v>=text.length){clearInterval(t);return v}return v+2}),35);return()=>clearInterval(t)},[open,text]);
+ return html`<div class="min-h-full flex flex-col items-center justify-center px-4 py-4"><${Title}>A Letter For You ♡<//>
+ <p class="text-pink-100/90 mb-3 text-center">${open?'Read it slowly — every word is for you ♡':'Tap the envelope to open it ♡'}</p>
+ <div class="relative w-[320px] md:w-[440px] h-[440px] overflow-hidden" style=${{perspective:900}}>
+ <div class="absolute bottom-0 left-0 right-0 h-[190px] rounded-b-lg" style=${{background:'#7a0e26'}}></div>
+ <${motion.div} animate=${{y:open?0:210}} transition=${{duration:.9,delay:open?.5:0,type:'spring',damping:18}} class="paper absolute left-4 right-4 bottom-8 h-[360px] p-5 shadow-xl rounded-sm z-[2]" style=${{clipPath:'polygon(0 2%,5% 0,40% 1%,70% 0,100% 2%,99% 50%,100% 98%,60% 100%,0 99%)'}}>
+ <div class="font-script text-3xl text-rose-800 text-center">A Letter For You ♡</div>
+ <p class="font-script text-[23px] leading-8 whitespace-pre-line mt-2" style=${{minHeight:230}}>${text.slice(0,n)}</p><//>
+ <div class="absolute bottom-0 left-0 right-0 h-[190px] z-[3] pointer-events-none" style=${{background:'linear-gradient(#b3203f,#8a1230)',clipPath:'polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)'}}></div>
+ <${motion.button} onClick=${()=>setOpen(o=>!o)} aria-label=${open?'Close the envelope':'Open the envelope'} animate=${{rotateX:open?180:0,zIndex:open?1:4}} transition=${{duration:.6}} class="absolute left-0 right-0 bottom-[190px] h-[110px] border-0 p-0" style=${{transformOrigin:'top',clipPath:'polygon(0 0,100% 0,50% 100%)',background:'linear-gradient(#c42a48,#9a1634)'}}><//>
+ <${motion.div} animate=${{opacity:open?0:1,scale:open?.4:1}} class="absolute left-1/2 -ml-7 bottom-[160px] w-14 h-14 rounded-full grid place-items-center text-xl z-[5] pointer-events-none" style=${{background:'radial-gradient(circle at 35% 30%,#d8304c,#6b0f24)',boxShadow:'0 4px 10px rgba(0,0,0,.6)',color:'#ffd27a'}}>♥<//>
+ </div></div>`}
+
+const COL=['#ff5c8a','#ffd27a','#fff','#ff2d75','#f7a8c4','#ffb347'];
+function Surprise({burst,openIt,opened}){
+ const P=useMemo(()=>Array.from({length:60},(_,i)=>({x:(Math.random()-.5)*(window.innerWidth<640?360:760),y:-80-Math.random()*320,r:Math.random()*720,c:COL[i%6],w:6+Math.random()*8})),[burst]);
+ const S=130,T=36;const side=(t,extra)=>({width:S,height:S,transform:t,background:'linear-gradient(#a3163a,#6a0b24)',...extra});
+ const rib={position:'absolute',left:'44%',width:'12%',top:0,bottom:0,background:'linear-gradient(90deg,#d89a45,#ffd890,#d89a45)'};
+ return html`<div class="min-h-full flex flex-col items-center justify-center px-4 py-4 relative"><${Title}>A Little Surprise For You ♡<//><p class="text-pink-100/90 text-center">Because you deserve something special ♡</p>
+ <div class="relative h-[300px] w-full grid place-items-center" style=${{perspective:900}}>
+ <${motion.div} animate=${{opacity:opened?1:.35,scale:opened?1.6:1}} class="absolute w-64 h-64 rounded-full" style=${{background:'radial-gradient(circle,#ffe9a0,#ff5c8a 40%,transparent 70%)',filter:'blur(18px)'}}/>
+ <${motion.div} animate=${{rotateY:[25,385]}} transition=${{duration:14,repeat:Infinity,ease:'linear'}} style=${{width:S,height:S,transformStyle:'preserve-3d',rotateX:-24,position:'relative',marginTop:40}}>
+ <div class="face" style=${side('translateZ(65px)')}><div style=${rib}></div></div>
+ <div class="face" style=${side('rotateY(180deg) translateZ(65px)')}><div style=${rib}></div></div>
+ <div class="face" style=${side('rotateY(-90deg) translateZ(65px)')}><div style=${rib}></div></div>
+ <div class="face" style=${side('rotateY(90deg) translateZ(65px)')}><div style=${rib}></div></div>
+ <div class="face" style=${{width:S,height:S,top:-S/2+S/2-S/2+S/2-S/2,transform:`rotateX(90deg) translateZ(${S/2}px)`,background:'radial-gradient(circle,#fff6c0,#ff9a5a 60%,#c0204a)'}}></div>
+ <${motion.div} animate=${{y:opened?-110:0,x:opened?50:0,rotateZ:opened?-22:0,rotateX:opened?-10:0}} transition=${{type:'spring',damping:12}} style=${{position:'absolute',left:-8,top:-T,width:S+16,height:T,transformStyle:'preserve-3d'}}>
+ ${[['translateZ(73px)'],['rotateY(180deg) translateZ(73px)'],['rotateY(90deg) translateZ(73px)'],['rotateY(-90deg) translateZ(73px)']].map((t,k)=>html`<div key=${k} class="face" style=${{width:S+16,height:T,transform:t[0],background:'linear-gradient(#c42a48,#8a1230)'}}><div style=${{...rib,left:'45%',width:'10%'}}></div></div>`)}
+ <div class="face" style=${{width:S+16,height:S+16,top:-(S+16)/2,transform:'rotateX(90deg)',background:'linear-gradient(135deg,#d8304c,#8a1230)'}}><div style=${{...rib,left:'45%',width:'10%'}}></div><div style=${{position:'absolute',left:0,right:0,top:'45%',height:'10%',background:'linear-gradient(#d89a45,#ffd890)'}}></div></div>
+ <//><//>
+ <${AnimatePresence}>${opened&&P.map((p,k)=>html`<${motion.span} key=${burst+'-'+k} initial=${{x:0,y:0,opacity:1,rotate:0}} animate=${{x:p.x,y:p.y,opacity:0,rotate:p.r}} transition=${{duration:2.2,ease:'easeOut'}} style=${{position:'absolute',left:'50%',top:'55%',width:p.w,height:p.w*1.6,background:p.c,borderRadius:2}}/>`)}<//>
+ </div>
+ <${motion.p} animate=${{opacity:opened?1:0,y:opened?0:10}} class="font-script neon text-3xl text-center h-10">I love you more than words can say ♡<//>
+ <${motion.button} whileHover=${{scale:1.06}} whileTap=${{scale:.94}} onClick=${openIt} class="btnx glass mt-3">🎁 ${opened?'Open Again':'Open Surprise'}<//></div>`}
+
+function Forever({go,music,share}){
+ const B=[['♡','Our Story',()=>go(1)],['🖼','Memories',()=>go(2)],['♫','Our Song',music],['🎁','Replay',()=>go(0)]];
+ return html`<div class="min-h-full flex flex-col items-center justify-center px-4 py-4 text-center">
+ <${motion.svg} viewBox="0 0 100 90" class="w-40 md:w-56" animate=${{scale:[1,1.08,1],filter:['drop-shadow(0 0 8px #ff4d8d)','drop-shadow(0 0 26px #ff2d75)','drop-shadow(0 0 8px #ff4d8d)']}} transition=${{duration:2.4,repeat:Infinity}}><path d="M50 82C10 52 6 28 22 14c12-10 24-4 28 8 4-12 16-18 28-8 16 14 12 38-28 68z" fill="none" stroke="#ffd0e0" stroke-width="3"/><//>
+ <h2 class="font-script text-white leading-tight mt-2" style=${{fontSize:'clamp(50px,9vw,84px)',textShadow:'0 0 20px #ff5c8a'}}>Forever<br/>My Valentine ♡</h2>
+ <p class="text-lg mt-2">Today, tomorrow, and always…<br/>I choose you ♡</p>
+ <div class="flex gap-5 mt-6">${B.map(b=>html`<button key=${b[1]} onClick=${b[2]} class="flex flex-col items-center gap-1 text-sm"><span class="glass w-14 h-14 rounded-xl grid place-items-center text-2xl">${b[0]}</span>${b[1]}</button>`)}</div>
+ <${motion.button} whileHover=${{scale:1.06}} whileTap=${{scale:.94}} onClick=${share} class="btnx mt-6" style=${{border:'2px solid #ff5c8a',background:'rgba(140,10,40,.6)',boxShadow:'0 0 22px #ff2d75'}}>Share This Surprise ♡<//></div>`}
+
+function useMusic(){
+ const r=useRef({});const [on,setOn]=useState(false);
+ const toggle=()=>{try{
+  if(r.current.iv){clearInterval(r.current.iv);r.current.iv=null;setOn(false);return}
+  if(!r.current.ctx)r.current.ctx=new (window.AudioContext||window.webkitAudioContext)();
+  const ctx=r.current.ctx;ctx.resume&&ctx.resume();
+  const q=[220,261.6,329.6,392,174.6,220,261.6,349.2,261.6,329.6,392,523.3,196,246.9,293.7,392];let k=0;
+  r.current.iv=setInterval(()=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=q[k++%16];g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.14,ctx.currentTime+.03);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+1.1);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+1.2)},480);setOn(true)}catch(e){}};
+ useEffect(()=>()=>clearInterval(r.current.iv),[]);
+ return [on,toggle]};
+
+function App(){
+ const [s,setS]=useState(0);const [dir,setDir]=useState(1);const [name,setName]=useState('');
+ const [opened,setOpened]=useState(false);const [burst,setBurst]=useState(0);const [toast,setToast]=useState('');
+ const [on,music]=useMusic();const tx=useRef(0);
+ const go=k=>{k=Math.max(0,Math.min(5,k));if(k===s)return;setDir(k>s?1:-1);setS(k);setOpened(false)};
+ useEffect(()=>{const h=e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(s+1);if(e.key==='ArrowLeft')go(s-1)};window.addEventListener('keydown',h);return()=>window.removeEventListener('keydown',h)});
+ const say=m=>{setToast(m);setTimeout(()=>setToast(''),2200)};
+ const share=async()=>{const d={title:'My Valentine',text:'A little Valentine surprise for you ♥',url:location.href};try{if(navigator.share){await navigator.share(d);return}}catch(e){}try{await navigator.clipboard.writeText(location.href);say('Link copied ♡')}catch(e){say('Copy the link from the address bar ♡')}};
+ const openIt=()=>{setOpened(true);setBurst(b=>b+1)};
+ const V={initial:d=>({opacity:0,x:d*70,scale:.97}),animate:{opacity:1,x:0,scale:1},exit:d=>({opacity:0,x:-d*70,scale:.97})};
+ const view=[html`<${Welcome} name=${name} setName=${setName} next=${()=>go(1)}/>`,html`<${Story}/>`,html`<${Memories}/>`,html`<${Letter} name=${name}/>`,html`<${Surprise} burst=${burst} opened=${opened} openIt=${openIt}/>`,html`<${Forever} go=${go} music=${music} share=${share}/>`][s];
+ return html`<div class="h-full flex flex-col relative overflow-hidden" onTouchStart=${e=>{tx.current=e.touches[0].clientX}} onTouchEnd=${e=>{if(e.target.closest('[data-swipe]'))return;const d=e.changedTouches[0].clientX-tx.current;if(d<-70)go(s+1);else if(d>70)go(s-1)}}>
+ <${AnimatePresence} initial=${false}><${motion.div} key=${s} class="absolute inset-0" initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0}} transition=${{duration:.7}} style=${{background:BG[s]}}/><//>
+ <${Float}/>
+ <nav class="relative z-10 flex items-center gap-1 px-3 py-2" style=${{background:'rgba(40,5,20,.35)',backdropFilter:'blur(6px)'}}>
+ <span class="font-script text-2xl mr-auto whitespace-nowrap">♡ My Valentine ♡</span>
+ <div class="flex gap-1 overflow-x-auto">${TABS.map((t,k)=>html`<button key=${t} onClick=${()=>go(k)} aria-current=${s===k?'page':undefined} class=${'px-3 py-1.5 rounded-full text-sm font-semibold whitespace-nowrap '+(s===k?'glass':'hover:bg-white/10')}>${t}</button>`)}</div>
+ <button onClick=${music} aria-label=${on?'Pause music':'Play music'} aria-pressed=${on} class=${'glass w-9 h-9 rounded-full ml-2 shrink-0 '+(on?'animate-pulse':'')}>${on?'❚❚':'♫'}</button></nav>
+ <main class="relative z-10 flex-1 overflow-y-auto overflow-x-hidden px-9 md:px-16">
+ <${AnimatePresence} mode="wait" custom=${dir}><${motion.div} key=${s} custom=${dir} variants=${V} initial="initial" animate="animate" exit="exit" transition=${{duration:.45}} class="min-h-full">${view}<//><//></main>
+ ${s>0&&html`<button onClick=${()=>go(s-1)} aria-label="Previous screen" class="glass absolute z-20 left-2 top-1/2 w-10 h-10 rounded-full text-xl">‹</button>`}
+ ${s<5&&html`<button onClick=${()=>go(s+1)} aria-label="Next screen" class="glass absolute z-20 right-2 top-1/2 w-10 h-10 rounded-full text-xl">›</button>`}
+ <div class="relative z-10 flex justify-center items-center gap-3 py-3">${[0,1,2,3,4,5].map(k=>html`<button key=${k} onClick=${()=>go(k)} aria-label=${'Go to screen '+(k+1)} class=${'rounded-full '+(k===s?'w-3 h-3 bg-white':'w-2.5 h-2.5 bg-white/40')}></button>`)}<span class="text-sm ml-2">${s+1} / 6</span></div>
+ <${AnimatePresence}>${toast&&html`<${motion.div} key="t" initial=${{opacity:0,y:20}} animate=${{opacity:1,y:0}} exit=${{opacity:0}} class="glass fixed z-30 left-1/2 -translate-x-1/2 bottom-16 px-6 py-2 rounded-full" role="status">${toast}<//>`}<//>
+ </div>`}
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+</script>
+</body></html>

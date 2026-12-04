@@ -5,6 +5,7 @@ export const CELEBRATION_CATEGORIES = [
   'new-year',
   'anniversary',
   'wedding',
+  'engagement',
   'friendship',
   'graduation',
   'valentines-day',
@@ -114,6 +115,8 @@ export const SURPRISE_TYPES = [
   'surprise-photo',
 ] as const;
 
+export const TEMPLATE_PRICING_TIERS = ['free', 'semi', 'paid'] as const;
+
 export const PLANS = {
   free: {
     id: 'free',
@@ -126,11 +129,12 @@ export const PLANS = {
     allowCustomAudio: false,
     allowRemoveBranding: false,
     premiumTemplates: false,
+    allowSemiAiAndCarousel: false,
   },
   single: {
     id: 'single',
     name: 'Single Celebration',
-    priceInr: 79,
+    priceInr: 99,
     maxCelebrations: 25,
     maxImagesPerCelebration: 15,
     maxAiGenerationsPerDay: 50,
@@ -138,11 +142,12 @@ export const PLANS = {
     allowCustomAudio: true,
     allowRemoveBranding: true,
     premiumTemplates: true,
+    allowSemiAiAndCarousel: true,
   },
   creator: {
     id: 'creator',
     name: 'Creator Pro',
-    priceInr: 249,
+    priceInr: 299,
     maxCelebrations: 100,
     maxImagesPerCelebration: 15,
     maxAiGenerationsPerDay: 200,
@@ -150,6 +155,7 @@ export const PLANS = {
     allowCustomAudio: true,
     allowRemoveBranding: true,
     premiumTemplates: true,
+    allowSemiAiAndCarousel: true,
   },
 } as const;
 
@@ -195,6 +201,16 @@ export const celebrationUpdateSchema = z.object({
   sender: z
     .object({
       name: z.string().trim().max(100).default(''),
+    })
+    .optional(),
+  eventDetails: z
+    .object({
+      eventTime: z.string().trim().max(60).optional(),
+      venueName: z.string().trim().max(140).optional(),
+      venueAddress: z.string().trim().max(300).optional(),
+      dressCode: z.string().trim().max(100).optional(),
+      rsvpEnabled: z.boolean().optional(),
+      hostPhone: z.string().trim().max(40).optional(),
     })
     .optional(),
   content: z

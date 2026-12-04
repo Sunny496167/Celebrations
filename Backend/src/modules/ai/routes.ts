@@ -14,6 +14,7 @@ const generateMessageSchema = z.object({
   tone: z.string().trim().max(40).default('emotional'),
   language: z.string().trim().max(30).default('English'),
   contextNote: z.string().trim().max(300).optional(),
+  templateId: z.string().trim().max(80).optional(),
 });
 
 const generateCaptionSchema = z.object({
@@ -21,6 +22,7 @@ const generateCaptionSchema = z.object({
   recipientName: z.string().trim().min(1).max(100),
   tone: z.string().trim().max(40).default('warm'),
   hint: z.string().trim().max(200).optional(),
+  templateId: z.string().trim().max(80).optional(),
 });
 
 interface AiGeneratedPackage {
@@ -143,6 +145,18 @@ export async function aiRoutes(app: FastifyInstance): Promise<void> {
     }
 
     const d = parsed.data;
+    if (d.templateId) {
+      const tpl = store.db.templates.find((t) => t.id === d.templateId);
+      if (tpl?.pricingTier === 'semi' && !plan.allowSemiAiAndCarousel) {
+        return reply.code(403).send({
+          success: false,
+          error: {
+            code: 'SEMI_AI_LOCKED',
+            message: 'AI Wish & Invite generation on Semi templates requires a Pro plan.',
+          },
+        });
+      }
+    }
     const prompt = `Create personalized celebration content as JSON with keys: headline, introduction, message, quotes (array of 3 strings), closingMessage.
 Celebration: ${d.category}
 Recipient: ${d.recipientName}
@@ -179,12 +193,25 @@ Do not invent specific shared memories not supplied.`;
 
   app.post('/api/v1/ai/generate-caption', { preHandler: [requireAuth] }, async (request, reply) => {
     const user = getAuthenticatedUser(request)!;
+    const plan = PLANS[user.planId];
     const parsed = generateCaptionSchema.safeParse(request.body);
     if (!parsed.success) {
       return reply.code(400).send({ success: false, error: { code: 'VALIDATION_ERROR', message: 'Invalid request.' } });
     }
 
-    const { recipientName, category, hint } = parsed.data;
+    const { recipientName, category, hint, templateId } = parsed.data;
+    if (templateId) {
+      const tpl = store.db.templates.find((t) => t.id === templateId);
+      if (tpl?.pricingTier === 'semi' && !plan.allowSemiAiAndCarousel) {
+        return reply.code(403).send({
+          success: false,
+          error: {
+            code: 'SEMI_AI_LOCKED',
+            message: 'AI Caption generation on Semi templates requires a Pro plan.',
+          },
+        });
+      }
+    }
     const caption = hint
       ? `${hint} — a cherished ${category.replace(/-/g, ' ')} moment with ${recipientName}`
       : `One of our favorite memories celebrating ${recipientName}`;
